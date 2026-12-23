@@ -1,0 +1,16 @@
+{
+  "id": "chemistry-lab",
+  "repo": "chemistry-lab",
+  "name": "Chemistry",
+  "shortName": "Chemistry",
+  "title": "Chemistry: story lessons for ages 8 to 12 | Learn with Famza",
+  "description": "Chemistry told as a story for ages 8 to 12: what things are made of, and solids, liquids and gases. A first look at ideas children meet later at IGCSE.",
+  "about": "Chemistry is a set of story lessons for children aged 8 to 12. At the Sherbet House in Colour Lane, children solve cases about what things are made of, and about solids, liquids and gases. It is a first look that builds ideas children meet later at IGCSE and O Level.",
+  "icon": "🧪",
+  "themeColour": "#a23b63",
+  "offline": true,
+  "notes": [
+    "Home activities use water, food and safe kitchen things, and are meant to be done with a grown-up.",
+    "Some numbers in the toys are pretend, and the screen says so."
+  ]
+}

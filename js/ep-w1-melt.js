@@ -113,7 +113,7 @@ NEXT.episode({
     {who:'kamal',face:'happy',say:'{{melting}} is when a solid turns into a liquid. Cool it enough and it turns solid again: that is {{freezing}}. It is the same stuff all along.'},
     {who:'rubab',face:'think',say:'Each stuff has its own {{melting-point|melting point}}. Ice: 0 °C. Chocolate: about 34 °C. Candle wax: about 60 °C. I am writing that down.'},
     {who:'kamal',face:'think',say:'Runny candle wax turns solid at about 60 °C, which is still very warm. We say it sets, but it is freezing.'},
-    {who:'boondi',face:'wow',say:'Glass bead stayed solid! Glass needs a fire far hotter than any kitchen to go soft. Meh-heh!'},
+    {who:'boondi',face:'wow',say:'Glass bead stayed solid! Glass goes soft only when it is far hotter than any kitchen oven. Meh-heh!'},
     {who:'rubab',face:'think',say:'Ice melts at 0 °C. The pantry was 25 °C. So in there, our bird melted.'},
     {who:'pervaiz',face:'think',say:'The sawdust kept my bird cold on the cart. It slows the warmth on its way in.'},
     {who:'zayan',face:'wow',say:'And my oven gloves kept the cold away from my fingers! So I never felt that it was ice!'},

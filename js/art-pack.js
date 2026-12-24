@@ -1,7 +1,7 @@
 /* Story Lab: subject art for Chemistry (cast, places and props). Loaded after art.js.
    Cast: kamal, zayan, rubab (ART.person; base outfit at home, winter outfit in World 1), boondi the goat kid and chipku the gecko
-   (small, drawn by hand, six faces each), and the World 1 guest pervaiz.
-   Scenes (800 x 340, each ends with o.inner): sherbetHouse (home), pantry, lane. o = {sky, world, scene, inner}.
+   (small, drawn by hand, six faces each), and the guests pervaiz (World 1) and rozina (World 2).
+   Scenes (800 x 340, each ends with o.inner): sherbetHouse (home), pantry, lane, sunnyRoof, saltYard. o = {sky, world, scene, inner}.
    Props (100 x 100): the World 1 crate, holds, gadgets and extras. Later worlds' crates share one placeholder until they are drawn.
    Where the cast stands (js/pack.js): people at x 226..574, Boondi on the floor at the left, Chipku on the wall at x 558, y 157..186.
    Keep that patch of wall free in every new scene, and give it something worth sitting on. */
@@ -49,23 +49,35 @@ var PLAITS=plait(31)+plait(89);
 var KAMAL={skin:'#b57f55',hair:'cap',capCol:'#ffffff',hairCol:'#b9b4ad',beard:true,glasses:true,top:'#f28fb1',topDark:'#c75c85',bottom:'#fff6ea',shoes:'#6b3e26'};
 var ZAYAN={skin:'#c98d5e',hair:'short',hairCol:'#1f1a17',top:'#2a9d8f',topDark:'#1d6f66',bottom:'#3d405b',shoes:'#e76f51'};
 var RUBAB={skin:'#a9754c',hair:'long',hairCol:'#241a16',top:'#ffb703',topDark:'#d18f00',bottom:'#8ecae6',shoes:'#5a3b2a'};
+/* World 2, bright spring: cuffs turned back and big aprons. bigApron covers chest to hem; cuffs are two bands at the wrists (arms stay covered) */
+function bigApron(col,line,pocket){
+  return '<path d="M45 114 L49 99 M75 114 L71 99" stroke="'+line+'" stroke-width="3" stroke-linecap="round"/>'
+    +'<path d="M43 112 Q60 107 77 112 L79 126 L89 130 L92 162 Q60 170 28 162 L31 130 L41 126Z" fill="'+col+'" stroke="'+line+'" stroke-width="1.6" stroke-linejoin="round"/>'
+    +'<path d="M31 131 Q60 137 89 131" fill="none" stroke="'+line+'" stroke-width="2.2"/><rect x="47" y="139" width="26" height="15" rx="3" fill="'+pocket+'" stroke="'+line+'" stroke-width="1.4"/><path d="M60 139 V154" stroke="'+line+'" stroke-width="1.2"/>';
+}
+function cuffs(col,line){
+  return '<path d="M21.5 131 L31 128 L33.6 136.6 L23.6 139.6Z M98.5 131 L89 128 L86.4 136.6 L96.4 139.6Z" fill="'+col+'" stroke="'+line+'" stroke-width="1.2" stroke-linejoin="round"/>';
+}
 function wear(base,extra){var o={},k;for(k in base)o[k]=base[k];o.extra=extra;return o;}
 /* outfits: base = home screen and any world without its own look. w1 = the last cold week of winter: shawls, woolly caps, oven gloves.
    Later worlds add w2..w6 here (rolled sleeves and aprons, straw hats, gumboots, waistcoats, fair clothes: see PACK.md "World looks"). */
 var OUT={
   kamal:{
     base:wear(KAMAL,CAPLINE+APRON),
-    w1:wear(KAMAL,CAPLINE+APRON+shawl('#8a5a34','#6b4426','#e8c98a'))
+    w1:wear(KAMAL,CAPLINE+APRON+shawl('#8a5a34','#6b4426','#e8c98a')),
+    w2:wear(KAMAL,CAPLINE+bigApron('#fff3dc','#c9a77a','#f28fb1')+cuffs('#ffd3e0','#c75c85'))
   },
   zayan:{
     base:wear(ZAYAN,MITTS),
     w1:wear(ZAYAN,'<path d="M30 128 H90 M29 136 H91" stroke="#bfe9e2" stroke-width="2.6"/>'
       +'<path d="M44 98 Q60 112 76 98 L77 106 Q60 120 43 106Z" fill="#ffd166"/><path d="M67 109 L76 106 L79 129 L70 131Z" fill="#ffd166"/><path d="M69 119 l9 -2 M70 125 l9 -2" stroke="#e0a82a" stroke-width="1.6"/>'
-      +beanie('#e76f51','#fff3d6','#fff3d6','#c2553a')+MITTS)
+      +beanie('#e76f51','#fff3d6','#fff3d6','#c2553a')+MITTS),
+    w2:wear(ZAYAN,bigApron('#ffe08a','#d9a62e','#ffd166')+MITTS)
   },
   rubab:{
     base:wear(RUBAB,KAMEEZ+PLAITS),
-    w1:wear(RUBAB,KAMEEZ+shawl('#b23a55','#8f2c43','#ffd9a0')+PLAITS+beanie('#f4efe6','#2a9d8f','#2a9d8f','#b9b0a0'))
+    w1:wear(RUBAB,KAMEEZ+shawl('#b23a55','#8f2c43','#ffd9a0')+PLAITS+beanie('#f4efe6','#2a9d8f','#2a9d8f','#b9b0a0')),
+    w2:wear(RUBAB,KAMEEZ+bigApron('#cdeccb','#5fa84f','#a9dba4')+PLAITS)
   }
 };
 function outfitted(key){
@@ -89,6 +101,13 @@ var pervaizFn=ART.person({skin:'#a06a43',hair:'curly',hairCol:'#2b211c',top:'#48
     +'<path d="M31 52 Q32 12 60 12 Q88 12 89 52" fill="none" stroke="#495057" stroke-width="3.2"/><ellipse cx="31" cy="59" rx="6.5" ry="8.5" fill="#e63946" stroke="#b8322a" stroke-width="1.4"/><ellipse cx="89" cy="59" rx="6.5" ry="8.5" fill="#e63946" stroke="#b8322a" stroke-width="1.4"/>'
     +'<ellipse cx="60" cy="68.5" rx="3.6" ry="2.8" fill="#e2574c" opacity=".7"/>'});
 ART.cast.pervaiz={fn:function(f,h){return pervaizFn(f,(ART.ctx&&ART.ctx.scene)==='lane'?null:h);}};
+
+/* the World 2 guest: Bibi Rozina, salt and spice seller. Red headscarf folded over the shoulders, long orange kameez, a cream apron with a spice-red hem */
+ART.cast.rozina={fn:ART.person({skin:'#b98258',hair:'hijab',scarf:'#e63946',top:'#f4a261',topDark:'#d9824a',bottom:'#6d597a',shoes:'#3a2a1a',
+  extra:'<path d="M28 154 L92 154 L96 176 Q60 184 24 176Z" fill="#f4a261"/><path d="M25 172 Q60 180 95 172" fill="none" stroke="#d9824a" stroke-width="2.4"/>'
+    +'<path d="M43 118 H77 L83 164 Q60 170 37 164Z" fill="#fff3dc" stroke="#c9a77a" stroke-width="1.6" stroke-linejoin="round"/><path d="M37.6 158 Q60 164 82.4 158" fill="none" stroke="#e63946" stroke-width="3"/><rect x="50" y="134" width="20" height="14" rx="3" fill="#ffe3b8" stroke="#c9a77a" stroke-width="1.4"/><path d="M54 134 q6 -5 12 0" fill="#e2574c" stroke="#b8322a" stroke-width="1"/>'
+    +'<path d="M27 84 Q30 104 60 107 Q90 104 93 84 Q99 100 100 112 Q82 124 60 123 Q38 124 20 112 Q21 100 27 84Z" fill="#e63946" stroke="#b8252f" stroke-width="1.4" stroke-linejoin="round"/><path d="M58 107 Q50 116 38 120 M64 107 Q74 115 86 118" fill="none" stroke="#b8252f" stroke-width="1.4" stroke-linecap="round"/>'
+    +'<g fill="#ffd166"><circle cx="31" cy="107" r="1.7"/><circle cx="44" cy="113" r="1.7"/><circle cx="60" cy="116" r="1.7"/><circle cx="76" cy="113" r="1.7"/><circle cx="89" cy="107" r="1.7"/><circle cx="45" cy="31" r="1.6"/><circle cx="60" cy="28.4" r="1.6"/><circle cx="75" cy="31" r="1.6"/></g>'})};
 
 /* ==================== Boondi the goat kid (100 x 100, small, she): faces happy cheer wow think smug worry ==================== */
 function boondi(f){
@@ -145,6 +164,7 @@ ART.cast.boondi={fn:boondi,small:true};
 function chipku(f){
   f=f||'happy';
   var K='#2a3320',G='#b7d59a',GD='#86ad68',GL='#d3e8bd',eyes,extra='',R=8,i;
+  var inky=!!(ART.ctx&&ART.ctx.world==='w2'),TOE=inky?'#5b7be0':GL,TOEL=inky?'#3a54ad':GD;   /* World 2: he has walked over a wet label, so his toes are blue (a clue) */
   var white=function(r){return '<circle cx="39" cy="22" r="'+r+'" fill="#fff" stroke="'+GD+'" stroke-width="1.5"/><circle cx="61" cy="22" r="'+r+'" fill="#fff" stroke="'+GD+'" stroke-width="1.5"/>';};
   var pup=function(r,dx,dy){dx=dx||0;dy=dy||0;return '<circle cx="'+r1(39+dx)+'" cy="'+r1(22+dy)+'" r="'+r+'" fill="'+K+'"/><circle cx="'+r1(40.4+dx)+'" cy="'+r1(20.4+dy)+'" r="'+r1(r*.34)+'" fill="#fff"/><circle cx="'+r1(61+dx)+'" cy="'+r1(22+dy)+'" r="'+r+'" fill="'+K+'"/><circle cx="'+r1(62.4+dx)+'" cy="'+r1(20.4+dy)+'" r="'+r1(r*.34)+'" fill="#fff"/>';};
   if(f==='cheer'){eyes=white(R)+'<path d="M33.4 24 Q39 16.6 44.6 24 M55.4 24 Q61 16.6 66.6 24" fill="none" stroke="'+K+'" stroke-width="2.8" stroke-linecap="round"/>';}
@@ -161,7 +181,7 @@ function chipku(f){
     +'<path d="M50 66 Q49 86 61 90" fill="none" stroke="'+G+'" stroke-width="7.6" stroke-linecap="round"/><path d="M61 90 Q77 94 79 83 Q80 76 73 76.4" fill="none" stroke="'+G+'" stroke-width="4.4" stroke-linecap="round"/>'
     +'<g fill="none" stroke="'+GD+'" stroke-width="8.4" stroke-linecap="round"><path d="M42 43 Q31 39 23 30 M58 43 Q69 39 77 30 M43 63 Q31 66 23 77 M57 63 Q69 66 77 77"/></g>'
     +'<g fill="none" stroke="'+G+'" stroke-width="5.6" stroke-linecap="round"><path d="M42 43 Q31 39 23 30 M58 43 Q69 39 77 30 M43 63 Q31 66 23 77 M57 63 Q69 66 77 77"/></g>'
-    +'<g fill="'+GL+'" stroke="'+GD+'" stroke-width="1.3">'+toes+'</g>'
+    +'<g fill="'+TOE+'" stroke="'+TOEL+'" stroke-width="1.3">'+toes+'</g>'
     +'<path d="M50 33 Q65 40 61 60 Q57 75 50 77 Q43 75 39 60 Q35 40 50 33Z" fill="'+G+'" stroke="'+GD+'" stroke-width="1.6"/>'
     +'<g fill="'+GD+'" opacity=".7"><circle cx="50" cy="48" r="2.8"/><circle cx="45.6" cy="57" r="2.2"/><circle cx="54.6" cy="59" r="2.2"/><circle cx="50" cy="67" r="2"/></g>'
     +'<path d="M50 7 Q71 9 71 26 Q69 39 50 41 Q31 39 29 26 Q29 9 50 7Z" fill="'+G+'" stroke="'+GD+'" stroke-width="1.6"/>'
@@ -176,6 +196,8 @@ function env(o){
     room:'#f3e2bd',room2:'#fff1cf',cold:0,tint:null,lit:0};
   /* w1: the last cold week of winter. Blue mornings outside, a warm glowing kitchen inside */
   if(w==='w1'){e.sky1='#5b9fe3';e.sky2='#dcebf7';e.wall='#dccdb9';e.wall2='#c9b8a2';e.brick='#b78a72';e.brickL='#96684f';e.pave='#cbc5ba';e.paveL='#aaa397';e.room='#f6d79a';e.room2='#fff0c4';e.cold=1;}
+  /* w2: bright spring. Clear light, warm stone, a sunny kitchen */
+  if(w==='w2'){e.sky1='#58b7ee';e.sky2='#fdf4cf';e.wall='#f3dcae';e.wall2='#e3c58f';e.brick='#d3926a';e.brickL='#b0704a';e.pave='#e6d2a8';e.paveL='#c9b184';e.room='#fbe9bf';e.room2='#fff8dc';e.spring=1;}
   if(s==='dusk'){e.sky1='#3b3f7a';e.sky2='#ffc27a';e.tint=['#4a2a5a',.2];e.lit=1;}
   else if(s==='night'){e.sky1='#070b24';e.sky2='#3b3f7a';e.tint=['#0b1030',.42];e.lit=1;}
   return e;
@@ -263,6 +285,7 @@ ART.scenes.sherbetHouse=function(o){
   /* the wide counter: wooden top, tiled front. Big sherbet jars and a stack of tumblers stand on it */
   cols=[['#f28fb1',357],['#9ad06a',462]];
   for(i=0;i<2;i++){x=cols[i][1];h+='<rect x="'+(x-16)+'" y="180" width="32" height="45" rx="7" fill="#eef8fd" stroke="#8fb8d0" stroke-width="2"/><rect x="'+(x-13.6)+'" y="192" width="27.2" height="31" rx="5" fill="'+cols[i][0]+'" opacity=".9"/><rect x="'+(x-13)+'" y="174" width="26" height="7" rx="3" fill="#aab4bd" stroke="#6b7480" stroke-width="1.4"/><circle cx="'+x+'" cy="172" r="3" fill="#6b7480"/><path d="M'+(x-10)+' 188 v26" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>';}
+  if(e.w==='w2')h+='<g transform="translate(327 164) scale(.62)"><rect x="6" y="0" width="84" height="98" rx="10" fill="'+e.room2+'"/>'+ART.props.sherbetJug+'</g>';   /* World 2: the cloudy sherbet itself */
   h+='<g fill="#eef8fd" stroke="#8fb8d0" stroke-width="1.5"><path d="M566 208 h18 l-2 17 h-14Z"/><path d="M567 200 h16 l-1 9 h-14Z"/><path d="M590 208 h18 l-2 17 h-14Z"/></g>'
     +'<rect x="302" y="224" width="408" height="10" rx="3" fill="#8a5530"/><rect x="302" y="224" width="408" height="3" rx="1.5" fill="#b97c43"/>'
     +'<rect x="308" y="234" width="400" height="36" fill="#f6ead2"/><rect x="308" y="262" width="400" height="8" fill="#c9a77a"/><path d="M308 238 H708" stroke="#e4d3b0" stroke-width="2"/>';
@@ -386,6 +409,78 @@ ART.scenes.lane=function(o){
   return h;
 };
 
+/* ==================== World 2: the flat, sunny roof of the Sherbet House. A cool clay pot and a sun-warmed dark pot stand on the wall ==================== */
+ART.scenes.sunnyRoof=function(o){
+  var e=env(o),h='',i,x,cols,lit=e.lit;
+  h+='<defs><linearGradient id="srSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+e.sky1+'"/><stop offset="1" stop-color="'+e.sky2+'"/></linearGradient></defs><rect width="800" height="340" fill="url(#srSky)"/>';
+  if(o.sky==='night')h+='<g fill="#fff8d6"><circle cx="90" cy="22" r="1.8"/><circle cx="260" cy="34" r="1.5"/><circle cx="420" cy="18" r="1.8"/><circle cx="700" cy="30" r="1.6"/></g>';
+  else if(o.sky!=='dusk')h+='<circle cx="286" cy="38" r="40" fill="#fff6c8" opacity=".55"/><circle cx="286" cy="38" r="20" fill="#ffe27a"/><g fill="#fff" opacity=".85"><circle cx="96" cy="52" r="13"/><circle cx="114" cy="45" r="17"/><circle cx="133" cy="53" r="13"/><circle cx="430" cy="40" r="10"/><circle cx="445" cy="34" r="13"/><circle cx="460" cy="41" r="10"/></g>';
+  /* the old city beyond: flat roofs in soft colours, trees between them */
+  cols=['#e9c79a','#dca98a','#f1dbb0','#c9d3c0','#e6b99b','#f3e2b8','#d8b48c','#ecd0a4'];
+  var W=[96,74,110,84,102,78,120,90],T=[118,98,126,106,92,120,110,100];x=-10;
+  for(i=0;i<8;i++){h+='<rect x="'+x+'" y="'+T[i]+'" width="'+W[i]+'" height="'+(200-T[i])+'" fill="'+cols[i]+'"/><rect x="'+(x-3)+'" y="'+(T[i]-5)+'" width="'+(W[i]+6)+'" height="7" rx="2" fill="#000" opacity=".1"/>'
+      +'<g fill="'+(lit?'#ffd98a':'#6f6370')+'" opacity=".6"><rect x="'+(x+14)+'" y="'+(T[i]+16)+'" width="12" height="18" rx="6"/><rect x="'+(x+W[i]-30)+'" y="'+(T[i]+16)+'" width="12" height="18" rx="6"/></g>';
+    if(i%3===1)h+='<g fill="#6fae5c"><circle cx="'+(x+W[i]-4)+'" cy="'+(T[i]+34)+'" r="15"/><circle cx="'+(x+W[i]+12)+'" cy="'+(T[i]+42)+'" r="13"/></g>';
+    x+=W[i];}
+  /* a washing line with clean cloths */
+  h+='<path d="M60 74 V182 M536 92 V120" stroke="#7a4a28" stroke-width="5" stroke-linecap="round"/><path d="M60 80 Q300 118 540 96" fill="none" stroke="#6b5a4a" stroke-width="1.8"/>';
+  cols=['#fffdf6','#ffd3e0','#fffdf6','#cfe9f6','#fffdf6','#ffe9a8'];
+  for(i=0;i<6;i++){var t=.12+i*.145,px=r1((1-t)*(1-t)*60+2*t*(1-t)*300+t*t*540),py=r1((1-t)*(1-t)*80+2*t*(1-t)*118+t*t*96);
+    h+='<path d="M'+(px-15)+' '+(py-1)+' h30 l-1.4 '+(30+i%2*6)+' q-6.6 3.6 -13.6 0 q-7 -3.6 -13.6 0Z" fill="'+cols[i]+'" stroke="#000" stroke-opacity=".12"/><path d="M'+(px-11)+' '+(py-4)+' v7 M'+(px+11)+' '+(py-4)+' v7" stroke="#a8683a" stroke-width="2.6" stroke-linecap="round"/>';}
+  /* the low wall round the roof, with a pattern of small openings */
+  h+='<rect y="180" width="800" height="84" fill="'+e.wall+'"/><rect y="174" width="800" height="11" rx="2" fill="'+e.wall2+'"/><g fill="'+e.brickL+'" opacity=".42">';
+  for(x=18;x<536;x+=46)h+='<path d="M'+x+' 214 l11 -14 l11 14 l-11 14Z"/>';
+  h+='</g><path d="M0 246 H800" stroke="'+e.wall2+'" stroke-width="4"/>';
+  /* on the wall: the cool clay pot (in the shade of a leaf roof) and the dark pot that stands in the sun */
+  h+='<path d="M336 174 Q322 150 342 134 H378 Q398 150 384 174Z" fill="#c9704a" stroke="#9c4f30" stroke-width="2.4"/><rect x="338" y="126" width="44" height="9" rx="4" fill="#d9825a" stroke="#9c4f30" stroke-width="1.8"/><path d="M333 156 Q360 165 387 156" fill="none" stroke="#9c4f30" stroke-width="1.8"/><path d="M346 142 Q340 152 344 164" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".4"/>'
+    +'<path d="M438 174 Q428 154 444 142 H484 Q500 154 490 174Z" fill="#4a4a52" stroke="#2f2f36" stroke-width="2.4"/><rect x="438" y="134" width="52" height="9" rx="4" fill="#5d5d66" stroke="#2f2f36" stroke-width="1.8"/><path d="M450 149 Q444 157 448 167" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/>'
+    +(lit?'':'<g stroke="#ffb64d" stroke-width="3" stroke-linecap="round"><path d="M464 126 v-10 M448 129 l-6 -8 M480 129 l6 -8"/></g>');
+  /* the stair room at the right: a plain warm wall (Chipku sits here), a door, a string of dried chillies */
+  h+='<rect x="532" y="84" width="268" height="180" fill="'+e.wall2+'"/><rect x="524" y="76" width="284" height="12" rx="3" fill="'+e.brickL+'"/><rect x="532" y="88" width="268" height="7" fill="#000" opacity=".1"/>'
+    +door(640,66,132,'#2a9d8f','#1d6f66')+'<path d="M744 104 V170" stroke="#8a6a4a" stroke-width="2"/><g fill="#e2432f" stroke="#a82a1c" stroke-width="1"><path d="M744 112 q12 4 14 18 q-11 -3 -14 -11z"/><path d="M744 112 q-12 4 -14 18 q11 -3 14 -11z"/><path d="M744 130 q12 4 14 18 q-11 -3 -14 -11z"/><path d="M744 130 q-12 4 -14 18 q11 -3 14 -11z"/><path d="M744 148 q12 4 14 18 q-11 -3 -14 -11z"/><path d="M744 148 q-12 4 -14 18 q11 -3 14 -11z"/></g>';
+  /* the big clock, brought up for the sugar race (Chipku sits under it) */
+  h+=clock(560,132,18);
+  /* the roof floor: warm tiles, flower pots, a rope bed at the left */
+  h+=paving(262,e.pave,e.paveL)+'<rect y="260" width="800" height="5" fill="'+e.paveL+'"/>'+pot(176,264,1.1,'#ffb84d')+pot(206,266,.9,'#e8799f')+pot(610,264,1,'#e8799f')+pot(770,266,1.1,'#ffd166')
+    +'<rect x="20" y="246" width="128" height="12" rx="4" fill="#a8683a"/><path d="M28 258 V292 M140 258 V292" stroke="#7a4a28" stroke-width="7" stroke-linecap="round"/><g stroke="#f0dcae" stroke-width="2"><path d="M26 249 H142 M26 253 H142"/></g>';
+  return h+tinted(e)+(o.inner||'');
+};
+ART.scenes.sunnyRoof.label='The sunny roof of the Sherbet House';
+
+/* ==================== World 2: Bibi Rozina's salt yard. White and pink salt heaps, brass scales, sieves, wide shallow pans in the sun ==================== */
+function saltHeap(cx,base,w,hh,col,dark,lite){
+  return '<path d="M'+(cx-w)+' '+base+' Q'+(cx-w*.5)+' '+(base-hh*.5)+' '+(cx-w*.14)+' '+(base-hh*.96)+' Q'+cx+' '+(base-hh*1.04)+' '+(cx+w*.16)+' '+(base-hh*.93)+' Q'+(cx+w*.55)+' '+(base-hh*.46)+' '+(cx+w)+' '+base+'Z" fill="'+col+'" stroke="'+dark+'" stroke-width="2" stroke-linejoin="round"/>'
+    +'<path d="M'+(cx+w*.16)+' '+r1(base-hh*.93)+' Q'+(cx+w*.55)+' '+(base-hh*.46)+' '+(cx+w)+' '+base+' H'+(cx+w*.3)+' Q'+(cx+w*.34)+' '+(base-hh*.4)+' '+(cx+w*.16)+' '+r1(base-hh*.93)+'Z" fill="'+dark+'" opacity=".45"/>'
+    +'<g fill="'+lite+'"><path d="M'+(cx-w*.2)+' '+(base-hh*.62)+' l4 -4 l4 4 l-4 4z"/><path d="M'+(cx-w*.45)+' '+(base-hh*.26)+' l4 -4 l4 4 l-4 4z"/><path d="M'+(cx+w*.02)+' '+(base-hh*.4)+' l3.4 -3.4 l3.4 3.4 l-3.4 3.4z"/><path d="M'+(cx-w*.08)+' '+(base-hh*.84)+' l3 -3 l3 3 l-3 3z"/></g>';
+}
+function sack(x,base,col,top){
+  return '<path d="M'+(x-22)+' '+base+' Q'+(x-28)+' '+(base-26)+' '+(x-18)+' '+(base-40)+' H'+(x+18)+' Q'+(x+28)+' '+(base-26)+' '+(x+22)+' '+base+'Z" fill="#e3d2a8" stroke="#b9a274" stroke-width="2"/><path d="M'+(x-19)+' '+(base-39)+' Q'+x+' '+(base-60)+' '+(x+19)+' '+(base-39)+'Z" fill="'+col+'" stroke="'+top+'" stroke-width="1.8"/><ellipse cx="'+x+'" cy="'+(base-39)+'" rx="20" ry="4.6" fill="none" stroke="#c9b98a" stroke-width="3"/>';
+}
+ART.scenes.saltYard=function(o){
+  var e=env(o),h='',i,x,lit=e.lit;
+  h+='<defs><linearGradient id="syS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+e.sky1+'"/><stop offset="1" stop-color="'+e.sky2+'"/></linearGradient></defs><rect width="800" height="340" fill="url(#syS)"/>';
+  if(o.sky==='night')h+='<g fill="#fff8d6"><circle cx="120" cy="26" r="1.8"/><circle cx="300" cy="20" r="1.6"/><circle cx="520" cy="30" r="1.8"/></g>';
+  else if(o.sky!=='dusk')h+='<circle cx="410" cy="34" r="40" fill="#fff6c8" opacity=".55"/><circle cx="410" cy="34" r="20" fill="#ffe27a"/><g fill="#fff" opacity=".85"><circle cx="196" cy="40" r="12"/><circle cx="213" cy="34" r="15"/><circle cx="230" cy="41" r="12"/></g>';
+  /* low hills far away, then the yard wall of mud brick */
+  h+='<path d="M0 128 Q90 84 190 116 Q290 80 400 112 Q500 82 610 114 Q710 88 800 118 V170 H0Z" fill="#cdb893" opacity=".8"/>'+bricks(0,142,800,120,e.brick,e.brickL)+'<rect y="134" width="800" height="11" rx="2" fill="'+e.wall2+'"/>';
+  /* two round sieves hang on the wall */
+  for(i=0;i<2;i++){x=268+i*44;h+='<circle cx="'+x+'" cy="'+(160+i*4)+'" r="'+(17-i*3)+'" fill="#f6ead2" stroke="#8a5530" stroke-width="4"/><path d="M'+(x-11)+' '+(160+i*4)+' h22 M'+(x-9)+' '+(154+i*4)+' h18 M'+(x-9)+' '+(166+i*4)+' h18 M'+x+' '+(149+i*4)+' v22 M'+(x-6)+' '+(150+i*4)+' v20 M'+(x+6)+' '+(150+i*4)+' v20" stroke="#a8845a" stroke-width="1.2"/>';}
+  /* the ground, then the heaps: white, pink, white */
+  h+='<rect y="256" width="800" height="84" fill="'+e.pave+'"/><g fill="#fff" opacity=".6"><ellipse cx="350" cy="264" rx="120" ry="7"/><ellipse cx="480" cy="268" rx="110" ry="7"/><ellipse cx="150" cy="270" rx="100" ry="6"/><ellipse cx="420" cy="322" rx="130" ry="6"/></g><g fill="'+e.paveL+'" opacity=".6"><ellipse cx="250" cy="300" rx="60" ry="3"/><ellipse cx="560" cy="306" rx="70" ry="3"/></g>';
+  h+=saltHeap(362,264,78,122,'#fbfdff','#c3d3e0','#ffffff')+saltHeap(470,266,74,104,'#f9d3cf','#dba49d','#fff1ee')+saltHeap(168,266,66,84,'#fbfdff','#c3d3e0','#ffffff');
+  /* the store shed at the right: a plain plank wall (Chipku sits here), brass scales on a table, sacks of red and yellow spice */
+  h+='<rect x="534" y="96" width="266" height="168" fill="#c08a55"/><g stroke="#9a6838" stroke-width="2" opacity=".7"><path d="M586 96 V264 M632 96 V264 M678 96 V264 M724 96 V264 M770 96 V264"/></g><rect x="522" y="84" width="290" height="16" rx="4" fill="#8a5530"/><path d="M522 100 H800" stroke="#000" stroke-width="5" opacity=".12"/>'
+    +'<rect x="616" y="112" width="150" height="30" rx="4" fill="#fff6dc" stroke="#8a5530" stroke-width="2.4"/><text x="691" y="133" font-size="16" font-weight="700" text-anchor="middle" fill="#b8322a" font-family="'+FONT+'">SALT YARD</text>'
+    +'<rect x="608" y="220" width="96" height="8" rx="2" fill="#7a4a28"/><path d="M616 228 V268 M696 228 V268" stroke="#7a4a28" stroke-width="6"/>'
+    +'<path d="M656 220 V166 M630 174 H682" stroke="#c98a22" stroke-width="5" stroke-linecap="round"/><circle cx="656" cy="164" r="5" fill="#ffd166" stroke="#c98a22" stroke-width="2"/><path d="M630 174 l-11 26 h22Z M682 174 l-11 26 h22Z" fill="none" stroke="#c98a22" stroke-width="1.8"/><path d="M616 200 h28 q-3 11 -14 11 q-11 0 -14 -11Z M668 200 h28 q-3 11 -14 11 q-11 0 -14 -11Z" fill="#ffd166" stroke="#c98a22" stroke-width="2"/><path d="M642 220 h28" stroke="#c98a22" stroke-width="6" stroke-linecap="round"/>'
+    +sack(732,270,'#e2432f','#a82a1c')+sack(776,274,'#f2b134','#b8841f');
+  /* wide shallow pans in the sun: water that is drying to salt */
+  h+='<g stroke="#8a5530" stroke-width="3"><path d="M18 286 H140 L128 310 H2Z" fill="#a8683a"/><path d="M150 292 H232 L222 314 H136Z" fill="#a8683a"/></g><path d="M24 290 H130 L121 305 H12Z" fill="#9fdcf0"/><path d="M155 296 H222 L215 309 H144Z" fill="#eef6fb"/><path d="M34 294 h30 M80 300 h26" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><g fill="#fff" stroke="#c3d3e0" stroke-width="1"><rect x="162" y="299" width="5" height="5"/><rect x="176" y="302" width="4" height="4"/><rect x="190" y="298" width="5" height="5"/><rect x="204" y="302" width="4" height="4"/></g>'
+    +'<path d="M604 300 H764 L752 326 H588Z" fill="#a8683a" stroke="#8a5530" stroke-width="3"/><path d="M611 304 H752 L743 320 H599Z" fill="#9fdcf0"/><path d="M630 309 h36 M690 315 h30" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>';
+  return h+tinted(e)+(o.inner||'');
+};
+ART.scenes.saltYard.label='Bibi Rozina\u2019s salt yard';
+
 /* ==================== props (100 x 100) ==================== */
 /* --- the World 1 crate: a little clear bird on the copper tray. (It must not look like ice: nobody knows that until chapter 5.) --- */
 ART.props.iceBird='<ellipse cx="50" cy="87" rx="42" ry="9" fill="#a8551f"/><ellipse cx="50" cy="84" rx="42" ry="9" fill="#d98a4a" stroke="#a8551f" stroke-width="2.5"/><ellipse cx="50" cy="84.4" rx="33" ry="6" fill="#e6a468"/>'
@@ -402,7 +497,13 @@ var SHUT='<rect x="14" y="28" width="72" height="62" rx="5" fill="#c98a4f" strok
   +'<rect x="9" y="20" width="82" height="11" rx="3.5" fill="#b97c43" stroke="#8a5530" stroke-width="3"/><g fill="#6b7480"><circle cx="17" cy="25.5" r="2"/><circle cx="83" cy="25.5" r="2"/><circle cx="20" cy="38" r="1.8"/><circle cx="80" cy="38" r="1.8"/><circle cx="20" cy="80" r="1.8"/><circle cx="80" cy="80" r="1.8"/></g>'
   +'<rect x="34" y="42" width="32" height="34" rx="5" fill="#fff6dc" stroke="#8a5530" stroke-width="2.5"/><text x="50" y="68" font-size="27" font-weight="700" text-anchor="middle" fill="#b8322a" font-family="'+FONT+'">?</text>'
   +'<path d="M26 20 Q30 8 40 12 M74 20 Q70 8 60 12" fill="none" stroke="#a8763a" stroke-width="3" stroke-linecap="round"/>';
-ART.props.sherbetJug=SHUT;      /* w2 Mix and Unmix */
+/* --- the World 2 crate: the jug of rose sherbet, pink but cloudy, with grit at the bottom --- */
+ART.props.sherbetJug='<path d="M72 34 Q96 34 94 54 Q92 72 72 72" fill="none" stroke="#8fb8d0" stroke-width="8" stroke-linecap="round"/><path d="M72 34 Q96 34 94 54 Q92 72 72 72" fill="none" stroke="#eef8fd" stroke-width="3.6" stroke-linecap="round"/>'
+  +'<path d="M20 14 L30 20 L25 86 Q25 94 34 94 H66 Q75 94 75 86 L72 16 Q50 10 20 14Z" fill="#eef8fd" stroke="#8fb8d0" stroke-width="3.5" stroke-linejoin="round"/>'
+  +'<path d="M29 34 Q50 29 71 34 L73 86 Q73 92 66 92 H34 Q27 92 27 86Z" fill="#f4a9c2"/><ellipse cx="50" cy="34" rx="21" ry="4.4" fill="#f9c6d6"/>'
+  +'<g fill="#fff" opacity=".5"><ellipse cx="42" cy="50" rx="11" ry="5"/><ellipse cx="59" cy="60" rx="11" ry="5"/><ellipse cx="42" cy="70" rx="12" ry="5"/><ellipse cx="60" cy="45" rx="7" ry="3.4"/></g>'
+  +'<path d="M28 84 Q38 79 50 83 Q62 79 72.6 84 V86 Q73 92 66 92 H34 Q27 92 27 86Z" fill="#b98a5a"/><g fill="#7a5230"><circle cx="35" cy="87" r="1.8"/><circle cx="43" cy="85.6" r="1.6"/><circle cx="50" cy="88.4" r="1.8"/><circle cx="58" cy="85.6" r="1.6"/><circle cx="66" cy="87.6" r="1.8"/><circle cx="46" cy="76" r="1.3"/><circle cx="61" cy="73" r="1.3"/></g>'
+  +'<path d="M34 40 L32.4 74" stroke="#fff" stroke-width="3.6" stroke-linecap="round" opacity=".8"/>';
 ART.props.rustyGate=SHUT;       /* w3 Changes */
 ART.props.spottedScarf=SHUT;    /* w4 Sour and Soapy */
 ART.props.elementTile=SHUT;     /* w5 The Element Map */
@@ -422,6 +523,10 @@ ART.props.iceTongs='<g fill="none" stroke-linecap="round" stroke-linejoin="round
   +'<path d="M34 90 L50 60 Q84 50 82 26 Q80 10 63 15" stroke="#aab4bd" stroke-width="4"/><path d="M66 90 L50 60 Q16 50 18 26 Q20 10 37 15" stroke="#aab4bd" stroke-width="4"/></g>'
   +'<path d="M63 15 L53 21 M37 15 L47 21" stroke="#3a4350" stroke-width="5.4" stroke-linecap="round"/><circle cx="50" cy="60" r="5.4" fill="#c9d2da" stroke="#5a626d" stroke-width="2.6"/>'
   +'<circle cx="32" cy="92" r="5.6" fill="none" stroke="#5a626d" stroke-width="4.4"/><circle cx="68" cy="92" r="5.6" fill="none" stroke="#5a626d" stroke-width="4.4"/>';
+
+ART.props.scoop='<path d="M46 96 L52 60" stroke="#8a5a14" stroke-width="11" stroke-linecap="round"/><path d="M46 96 L52 60" stroke="#d9a62e" stroke-width="7" stroke-linecap="round"/>'
+  +'<path d="M26 22 Q24 58 50 62 Q80 62 82 30 L72 20Z" fill="#e8b948" stroke="#8a5a14" stroke-width="3.4" stroke-linejoin="round"/><path d="M30 28 Q34 8 52 12 Q68 4 78 26 Q56 36 30 28Z" fill="#fbfdff" stroke="#b9c9d6" stroke-width="2.6" stroke-linejoin="round"/>'
+  +'<g fill="#fff" stroke="#b9c9d6" stroke-width="1.6"><rect x="44" y="15" width="7" height="7" transform="rotate(14 47 18)"/><rect x="58" y="16" width="6" height="6" transform="rotate(-12 61 19)"/><rect x="50" y="22" width="6" height="6"/></g><path d="M34 38 Q36 52 46 56" fill="none" stroke="#fff3c0" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>';
 
 /* --- World 1 gadgets --- */
 ART.props.materialTag='<path d="M36 26 Q16 12 8 22 Q2 30 12 36" fill="none" stroke="#e2574c" stroke-width="3.2" stroke-linecap="round"/>'
@@ -454,6 +559,33 @@ ART.props.meltThermo='<rect x="16" y="6" width="20" height="64" rx="10" fill="#f
 ART.props.cloudMirror='<rect x="44" y="68" width="12" height="29" rx="6" fill="#c98a22" stroke="#a87a14" stroke-width="1.6"/><circle cx="50" cy="40" r="31" fill="#cfe9f6" stroke="#c98a22" stroke-width="6"/>'
   +'<path d="M28 44 Q26 30 40 28 Q48 19 59 26 Q72 26 73 41 Q73 55 58 55 H40 Q28 55 28 44Z" fill="#fff" opacity=".9"/><path d="M33 26 Q38 18 48 16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>'
   +'<g fill="#5fa9dc"><path d="M40 37 q3.6 7 0 10.6 q-3.6 -3.6 0 -10.6z"/><path d="M52 32 q4 8 0 12 q-4 -4 0 -12z"/><path d="M63 39 q3.2 6.4 0 9.6 q-3.2 -3.2 0 -9.6z"/></g><path d="M52 44 V60 M40 47.6 V56" stroke="#5fa9dc" stroke-width="2.2" stroke-linecap="round"/>';
+
+/* --- World 2 gadgets --- */
+ART.props.stirSpoon='<path d="M26 30 H78 L72 90 Q71 95 66 95 H38 Q33 95 32 90Z" fill="#eef8fd" stroke="#7fb0cc" stroke-width="3.4" stroke-linejoin="round"/><path d="M28.6 46 H75.4 L71 90 Q70.6 93 66 93 H38 Q34 93 33.4 90Z" fill="#a9dcf4"/><ellipse cx="52" cy="46" rx="23.4" ry="4.6" fill="#cfeefb"/>'
+  +'<path d="M36 62 Q52 70 68 60 M38 76 Q52 83 66 74" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>'
+  +'<path d="M52 74 L74 8" stroke="#5a626d" stroke-width="7.4" stroke-linecap="round"/><path d="M52 74 L74 8" stroke="#d5dde4" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="49" cy="79" rx="8.6" ry="6" fill="#d5dde4" stroke="#5a626d" stroke-width="2.4" transform="rotate(-30 49 79)"/>'
+  +'<g fill="#fff" stroke="#9fb6c6" stroke-width="1.4"><rect x="12" y="14" width="8" height="8" rx="1"/><rect x="24" y="6" width="7" height="7" rx="1"/><rect x="32" y="18" width="6" height="6" rx="1"/></g><path d="M84 40 Q95 50 84 62 M88 60 l-5 3 l-1 -6" fill="none" stroke="#e2574c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>';
+ART.props.mixTray='<path d="M8 36 H92 L84 82 Q83 88 77 88 H23 Q17 88 16 82Z" fill="#c98a4f" stroke="#8a5530" stroke-width="3.5" stroke-linejoin="round"/><path d="M15 42 H85 L78.6 80 H21.4Z" fill="#fff6dc"/><path d="M50 42 V80" stroke="#8a5530" stroke-width="4"/>'
+  +'<g fill="#fff" stroke="#8fb8d0" stroke-width="2"><rect x="24" y="50" width="9" height="9" rx="1.4"/><rect x="36" y="56" width="8" height="8" rx="1.4"/><rect x="27" y="65" width="8" height="8" rx="1.4"/></g>'
+  +'<g stroke-width="1.8"><rect x="55" y="50" width="8" height="8" rx="1.4" fill="#fff" stroke="#8fb8d0"/><circle cx="71" cy="53" r="4.4" fill="#e2574c" stroke="#b8322a"/><path d="M57 72 l5 -8 l5 8z" fill="#5fa84f" stroke="#3f7a35"/><circle cx="74" cy="67" r="3.6" fill="#b98a5a" stroke="#7a5230"/><rect x="66" y="60" width="5" height="5" fill="#fff" stroke="#8fb8d0"/></g>'
+  +'<g stroke="#8a5530" stroke-width="3" stroke-linecap="round" fill="none"><path d="M33 12 v14 M28 21 l5 6 l5 -6 M67 12 v14 M62 21 l5 6 l5 -6"/></g>';
+ART.props.raceFlag='<path d="M22 96 V8" stroke="#7a4a28" stroke-width="7" stroke-linecap="round"/><path d="M22 96 V8" stroke="#c98a4f" stroke-width="3.6" stroke-linecap="round"/><circle cx="22" cy="7" r="5" fill="#ffd166" stroke="#c98a22" stroke-width="2"/>'
+  +'<path d="M26 14 Q46 6 62 15 T92 14 V56 Q76 64 62 56 T26 56Z" fill="#fff" stroke="#3a4350" stroke-width="3" stroke-linejoin="round"/><g fill="#2b2f38"><path d="M27 15 Q35 11.4 43 11 V25 Q35 25 27 28Z"/><path d="M60 14.4 Q68 18 76 18 V31 Q68 31 60 28Z"/><path d="M43 25 Q52 24.4 60 28 V42 Q52 38.6 43 39Z"/><path d="M76 31 Q84 31 91 28 V42 Q84 45 76 45Z"/><path d="M27 42 Q35 39 43 39 V53 Q35 53 27 55Z"/><path d="M60 42 Q68 45 76 45 V59 Q68 59 60 55.4Z"/></g>'
+  +'<path d="M48 70 H76 L73 92 Q72.6 95 69 95 H55 Q51.6 95 51 92Z" fill="#eef8fd" stroke="#7fb0cc" stroke-width="3" stroke-linejoin="round"/><path d="M49.6 79 H74.4 L72.6 92 H51.6Z" fill="#a9dcf4"/><rect x="58" y="83" width="8" height="8" rx="1.4" fill="#fff" stroke="#8fb8d0" stroke-width="1.8"/>';
+ART.props.spoonCounter='<rect x="14" y="8" width="72" height="60" rx="9" fill="#2a9d8f" stroke="#1d6f66" stroke-width="3.5"/><rect x="21" y="15" width="58" height="46" rx="5" fill="#fff6dc"/><path d="M50 15 V61" stroke="#d9c9a0" stroke-width="2.4"/>'
+  +'<g font-family="'+FONT+'" font-size="34" font-weight="700" text-anchor="middle" fill="#b8322a"><text x="35.4" y="50">0</text><text x="64.6" y="50">7</text></g><path d="M22 38 H78" stroke="#d9c9a0" stroke-width="1.4"/>'
+  +'<path d="M30 84 H74" stroke="#5a626d" stroke-width="8" stroke-linecap="round"/><path d="M30 84 H74" stroke="#d5dde4" stroke-width="4.6" stroke-linecap="round"/><ellipse cx="22" cy="84" rx="15" ry="10" fill="#d5dde4" stroke="#5a626d" stroke-width="2.8"/><path d="M10 82 Q22 66 34 82Z" fill="#fff" stroke="#b9c9d6" stroke-width="2.2" stroke-linejoin="round"/><circle cx="86" cy="84" r="6" fill="#ffd166" stroke="#c98a22" stroke-width="2.4"/>';
+ART.props.filterFunnel='<path d="M30 58 H70 L66 92 Q65.6 96 61 96 H39 Q34.4 96 34 92Z" fill="#eef8fd" stroke="#7fb0cc" stroke-width="3.2" stroke-linejoin="round"/><path d="M32.4 78 H67.6 L66 92 Q65.6 94 61 94 H39 Q34.4 94 34 92Z" fill="#f8b9cd"/>'
+  +'<path d="M8 12 H92 L58 50 V66 H42 V50Z" fill="#cfd8df" stroke="#6b7480" stroke-width="3.4" stroke-linejoin="round"/><path d="M17 8 H83 L50 46Z" fill="#fffdf6" stroke="#c9b98a" stroke-width="2.8" stroke-linejoin="round"/><path d="M26 18.4 H74 L50 45Z" fill="#f4a9c2"/>'
+  +'<path d="M37 31 H63 L50 45Z" fill="#b98a5a"/><g fill="#7a5230"><circle cx="45" cy="34" r="1.8"/><circle cx="53" cy="33.4" r="1.8"/><circle cx="50" cy="39" r="1.8"/><circle cx="57.6" cy="33.8" r="1.4"/></g><path d="M50 68 q3.6 6.6 0 10 q-3.6 -3.4 0 -10z" fill="#f28fb1" stroke="#c75c85" stroke-width="1.2"/><path d="M18 14 L30 14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>';
+ART.props.crystalDish='<circle cx="80" cy="18" r="10" fill="#ffd166" stroke="#e0a82a" stroke-width="2.4"/><g stroke="#e0a82a" stroke-width="3" stroke-linecap="round"><path d="M80 2 v-1 M64.6 18 h-2 M69 7 l-2 -2 M69 29 l-2.4 2.4 M80 34 v2.6 M91 29 l2 2"/></g>'
+  +'<path d="M4 62 H96 Q92 90 50 91 Q8 90 4 62Z" fill="#5f7fb0" stroke="#3c5684" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="50" cy="62" rx="46" ry="11" fill="#7f9fce" stroke="#3c5684" stroke-width="3"/><ellipse cx="50" cy="63" rx="37" ry="7.4" fill="#4f6d9c"/>'
+  +'<g stroke="#a9c3d6" stroke-width="2" stroke-linejoin="round"><path d="M24 46 l12 -5 l11 5 v13 l-11 5 l-12 -5z" fill="#fff"/><path d="M24 46 l12 5 l11 -5 M36 51 v13" fill="none"/><path d="M50 36 l13 -6 l13 6 v15 l-13 6 l-13 -6z" fill="#fff"/><path d="M50 36 l13 6 l13 -6 M63 42 v15" fill="none"/><path d="M42 60 l7 -3 l7 3 v7 l-7 3 l-7 -3z" fill="#fff"/><path d="M42 60 l7 3 l7 -3 M49 63 v7" fill="none"/></g>'
+  +'<path d="M34 24 l2 5.6 l5.6 2 l-5.6 2 l-2 5.6 l-2 -5.6 l-5.6 -2 l5.6 -2z" fill="#fff" stroke="#a9c3d6" stroke-width="1.4" stroke-linejoin="round"/>';
+ART.props.inkStrip='<path d="M20 60 H80 L75 91 Q74.4 95 70 95 H30 Q25.6 95 25 91Z" fill="#eef8fd" stroke="#7fb0cc" stroke-width="3.4" stroke-linejoin="round"/><path d="M22 74 H78 L75 91 Q74.4 93 70 93 H30 Q25.6 93 25 91Z" fill="#a9dcf4"/>'
+  +'<rect x="36" y="8" width="28" height="74" rx="2" fill="#fffdf6" stroke="#b89868" stroke-width="2.6"/><path d="M12 8 H88" stroke="#7a4a28" stroke-width="6.4" stroke-linecap="round"/><path d="M12 8 H88" stroke="#d9b06a" stroke-width="2.8" stroke-linecap="round"/>'
+  +'<ellipse cx="50" cy="24" rx="10" ry="6.4" fill="#3f74d9"/><path d="M42.4 24 h15.2 M44 20.6 h12 M44 27.4 h12" stroke="#fff" stroke-width="1.4"/><ellipse cx="50" cy="40" rx="10" ry="6" fill="#e8618c"/><g fill="#fff"><circle cx="45" cy="40" r="1.4"/><circle cx="50" cy="38" r="1.4"/><circle cx="55" cy="40" r="1.4"/><circle cx="50" cy="42.6" r="1.4"/></g>'
+  +'<ellipse cx="50" cy="54" rx="10" ry="5.6" fill="#f2c230"/><path d="M42.4 54 l3 -2.4 l3 4 l3 -4 l3 4 l3 -2" fill="none" stroke="#8a6410" stroke-width="1.5" stroke-linejoin="round"/><path d="M38 66 H62" stroke="#6b7480" stroke-width="1.8" stroke-dasharray="3 1.6"/><circle cx="50" cy="66" r="3.4" fill="#23262e"/>';
 
 /* --- World 1 extras (story things; handy as predict icons) --- */
 ART.props.sawdustBox='<path d="M12 46 H88 V84 Q88 91 81 91 H19 Q12 91 12 84Z" fill="#c98a4f" stroke="#8a5530" stroke-width="3.5" stroke-linejoin="round"/><path d="M12 61 H88 M12 76 H88" stroke="#8a5530" stroke-width="2.2"/>'

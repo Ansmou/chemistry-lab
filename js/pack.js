@@ -18,7 +18,8 @@ window.PACK={
      pervaiz is the World 1 GUEST: not on PACK.stage, he joins a chapter via episode.guest or a beat's who.
      His ice tongs are his default hold, but the drawing leaves them out in the lane (js/art-pack.js), so World 1 chapter 1 shows him with empty hands.
      rozina (Bibi Rozina, the salt and spice seller) is the World 2 GUEST: she stands on stage in chapters 1, 5, 6 and 7.
-     voice = [pitch Hz, loudness]. Later guests (sajawal, nargis, haider, shaheen) are added with their worlds. ---- */
+     sajawal (the potter) is the World 3 GUEST: he stands on stage in chapters 1, 3, 5 and 6.
+     voice = [pitch Hz, loudness]. Later guests (nargis, haider, shaheen) are added with their worlds. ---- */
   cast:{
     kamal:{name:'Chacha Kamal',art:'kamal',color:'#f8c6d6',voice:[150,.3],hold:'ladle'},
     zayan:{name:'Zayan',art:'zayan',color:'#9fe0d6',voice:[310,.4],hold:'magnifier'},
@@ -27,6 +28,7 @@ window.PACK={
     chipku:{name:'Chipku',art:'chipku',color:'#cfe6b4',voice:[110,.2],small:true},
     pervaiz:{name:'Pervaiz',art:'pervaiz',color:'#b9d8fb',voice:[170,.35],hold:'iceTongs'},
     rozina:{name:'Bibi Rozina',art:'rozina',color:'#f6c3a0',voice:[225,.35],hold:'scoop'},
+    sajawal:{name:'Sajawal',art:'sajawal',color:'#e6c3a0',voice:[135,.35],hold:'clayPot'},
     narrator:{name:'The story',color:'#e8dcc8',voice:[230,.2]}
   },
   roles:{teacher:'kamal',asker:'zayan',pupil:'boondi',riddler:'rubab'},
@@ -39,7 +41,7 @@ window.PACK={
     small:{boondi:[247,334,.44],chipku:[558,186,.3]},
     withGuest:{people:{zayan:[292,.62],kamal:[364,.72],rubab:[436,.62]},small:{boondi:[246,334,.36],chipku:[558,186,.3]},guest:[508,.74]}
   },
-  scene:'sherbetHouse',                 /* the home scene; chapters and beats move elsewhere with scene:'pantry', 'lane', 'sunnyRoof' or 'saltYard' */
+  scene:'sherbetHouse',                 /* the home scene; chapters and beats move elsewhere with scene:'pantry', 'lane', 'sunnyRoof', 'saltYard', 'potteryYard', 'ironGate' or 'newGate' */
 
   /* ---- worlds: one crate each on the bench, in order. All six are listed so the home screen shows the whole plan;
      a world with no chapters yet shows "soon". Later worlds are added to, never renumbered. ---- */
@@ -72,7 +74,7 @@ window.PACK={
   helper:null,
 
   /* ---- the grown-ups page ---- */
-  grownups:{note:'Chemistry is a story-led first look at chemistry for children aged 8 to 12. It starts with everyday things: what they are made of, solids, liquids and gases, and then mixing things and getting them apart again. It follows the ideas behind Cambridge IGCSE Chemistry 0620 (O Level 5070 is close), but it covers the foundations only. It is not full syllabus coverage, not exam practice, and it makes no claim to make a child exam-ready. Every “try it at home” idea uses water, food or safe kitchen things and is meant to be done with a grown-up: no flames, no hot liquids, no cleaning products, and never mix household chemicals. Some numbers in the toys are pretend, and the screen says so. Colour Lane and the Sherbet House are made up.',links:[]},
+  grownups:{note:'Chemistry is a story-led first look at chemistry for children aged 8 to 12. It starts with everyday things: what they are made of, solids, liquids and gases, then mixing things and getting them apart again, and then changes that make new stuff, such as baking, burning and rusting. It follows the ideas behind Cambridge IGCSE Chemistry 0620 (O Level 5070 is close), but it covers the foundations only. It is not full syllabus coverage, not exam practice, and it makes no claim to make a child exam-ready. Every “try it at home” idea uses water, food or safe kitchen things and is meant to be done with a grown-up: no flames, no hot liquids, no cleaning products, and never mix household chemicals. The candle, the kiln and the sealed bag in the third world are on the screen only. Some numbers in the toys are pretend, and the screen says so. Colour Lane and the Sherbet House are made up.',links:[]},
 
   homeLink:{text:'🦉 Learn with Famza',href:'/learnwithfamza/chemistry/'},
 

@@ -1,7 +1,7 @@
 /* Story Lab: subject art for Chemistry (cast, places and props). Loaded after art.js.
    Cast: kamal, zayan, rubab (ART.person; base outfit at home, winter outfit in World 1), boondi the goat kid and chipku the gecko
-   (small, drawn by hand, six faces each), and the guests pervaiz (World 1) and rozina (World 2).
-   Scenes (800 x 340, each ends with o.inner): sherbetHouse (home), pantry, lane, sunnyRoof, saltYard. o = {sky, world, scene, inner}.
+   (small, drawn by hand, six faces each), and the guests pervaiz (World 1), rozina (World 2) and sajawal (World 3).
+   Scenes (800 x 340, each ends with o.inner): sherbetHouse (home), pantry, lane, sunnyRoof, saltYard, potteryYard, ironGate, newGate. o = {sky, world, scene, inner}.
    Props (100 x 100): the World 1 crate, holds, gadgets and extras. Later worlds' crates share one placeholder until they are drawn.
    Where the cast stands (js/pack.js): people at x 226..574, Boondi on the floor at the left, Chipku on the wall at x 558, y 157..186.
    Keep that patch of wall free in every new scene, and give it something worth sitting on. */
@@ -58,6 +58,13 @@ function bigApron(col,line,pocket){
 function cuffs(col,line){
   return '<path d="M21.5 131 L31 128 L33.6 136.6 L23.6 139.6Z M98.5 131 L89 128 L86.4 136.6 L96.4 139.6Z" fill="'+col+'" stroke="'+line+'" stroke-width="1.2" stroke-linejoin="round"/>';
 }
+/* World 3, hot dusty noon: straw hats and clay-splashed aprons */
+function strawHat(band){
+  return '<path d="M38 31 Q38 5 60 5 Q82 5 82 31Z" fill="#f2d28a" stroke="#c9a14f" stroke-width="1.6" stroke-linejoin="round"/><path d="M44 13 Q60 18 76 13 M40 20 Q60 26 80 20" fill="none" stroke="#c9a14f" stroke-width="1.2" opacity=".7"/>'
+    +'<path d="M38 23 Q60 30 82 23 L82.4 31 Q60 37 37.6 31Z" fill="'+band+'"/><path d="M12 33 Q34 25 60 29 Q86 25 108 33 Q86 41 60 38 Q34 41 12 33Z" fill="#f7dfa0" stroke="#c9a14f" stroke-width="1.6" stroke-linejoin="round"/><path d="M22 33 Q40 30 60 33 Q80 30 98 33" fill="none" stroke="#c9a14f" stroke-width="1.1" opacity=".7"/>';
+}
+var CLAY='<g fill="#b5734a"><ellipse cx="42" cy="136" rx="4" ry="2.8"/><circle cx="80" cy="129" r="2.4"/><circle cx="38" cy="150" r="2"/><ellipse cx="83" cy="151" rx="4.2" ry="3"/><circle cx="55" cy="122" r="1.9"/><circle cx="70" cy="159" r="2.2"/></g>';
+function greyHair(b){var o={},k;for(k in b)o[k]=b[k];o.hair='short';return o;}   /* no white cap under the straw hat */
 function wear(base,extra){var o={},k;for(k in base)o[k]=base[k];o.extra=extra;return o;}
 /* outfits: base = home screen and any world without its own look. w1 = the last cold week of winter: shawls, woolly caps, oven gloves.
    Later worlds add w2..w6 here (rolled sleeves and aprons, straw hats, gumboots, waistcoats, fair clothes: see PACK.md "World looks"). */
@@ -65,19 +72,22 @@ var OUT={
   kamal:{
     base:wear(KAMAL,CAPLINE+APRON),
     w1:wear(KAMAL,CAPLINE+APRON+shawl('#8a5a34','#6b4426','#e8c98a')),
-    w2:wear(KAMAL,CAPLINE+bigApron('#fff3dc','#c9a77a','#f28fb1')+cuffs('#ffd3e0','#c75c85'))
+    w2:wear(KAMAL,CAPLINE+bigApron('#fff3dc','#c9a77a','#f28fb1')+cuffs('#ffd3e0','#c75c85')),
+    w3:wear(greyHair(KAMAL),bigApron('#f6ead2','#b98a5a','#e2a06a')+CLAY+cuffs('#ffd3e0','#c75c85')+strawHat('#c75c85'))
   },
   zayan:{
     base:wear(ZAYAN,MITTS),
     w1:wear(ZAYAN,'<path d="M30 128 H90 M29 136 H91" stroke="#bfe9e2" stroke-width="2.6"/>'
       +'<path d="M44 98 Q60 112 76 98 L77 106 Q60 120 43 106Z" fill="#ffd166"/><path d="M67 109 L76 106 L79 129 L70 131Z" fill="#ffd166"/><path d="M69 119 l9 -2 M70 125 l9 -2" stroke="#e0a82a" stroke-width="1.6"/>'
       +beanie('#e76f51','#fff3d6','#fff3d6','#c2553a')+MITTS),
-    w2:wear(ZAYAN,bigApron('#ffe08a','#d9a62e','#ffd166')+MITTS)
+    w2:wear(ZAYAN,bigApron('#ffe08a','#d9a62e','#ffd166')+MITTS),
+    w3:wear(ZAYAN,bigApron('#ffd9a8','#c9803f','#f2b47a')+CLAY+MITTS+strawHat('#2a9d8f'))
   },
   rubab:{
     base:wear(RUBAB,KAMEEZ+PLAITS),
     w1:wear(RUBAB,KAMEEZ+shawl('#b23a55','#8f2c43','#ffd9a0')+PLAITS+beanie('#f4efe6','#2a9d8f','#2a9d8f','#b9b0a0')),
-    w2:wear(RUBAB,KAMEEZ+bigApron('#cdeccb','#5fa84f','#a9dba4')+PLAITS)
+    w2:wear(RUBAB,KAMEEZ+bigApron('#cdeccb','#5fa84f','#a9dba4')+PLAITS),
+    w3:wear(RUBAB,KAMEEZ+bigApron('#f3dcc0','#b5734a','#e2b48a')+CLAY+PLAITS+strawHat('#e63946'))
   }
 };
 function outfitted(key){
@@ -108,6 +118,12 @@ ART.cast.rozina={fn:ART.person({skin:'#b98258',hair:'hijab',scarf:'#e63946',top:
     +'<path d="M43 118 H77 L83 164 Q60 170 37 164Z" fill="#fff3dc" stroke="#c9a77a" stroke-width="1.6" stroke-linejoin="round"/><path d="M37.6 158 Q60 164 82.4 158" fill="none" stroke="#e63946" stroke-width="3"/><rect x="50" y="134" width="20" height="14" rx="3" fill="#ffe3b8" stroke="#c9a77a" stroke-width="1.4"/><path d="M54 134 q6 -5 12 0" fill="#e2574c" stroke="#b8322a" stroke-width="1"/>'
     +'<path d="M27 84 Q30 104 60 107 Q90 104 93 84 Q99 100 100 112 Q82 124 60 123 Q38 124 20 112 Q21 100 27 84Z" fill="#e63946" stroke="#b8252f" stroke-width="1.4" stroke-linejoin="round"/><path d="M58 107 Q50 116 38 120 M64 107 Q74 115 86 118" fill="none" stroke="#b8252f" stroke-width="1.4" stroke-linecap="round"/>'
     +'<g fill="#ffd166"><circle cx="31" cy="107" r="1.7"/><circle cx="44" cy="113" r="1.7"/><circle cx="60" cy="116" r="1.7"/><circle cx="76" cy="113" r="1.7"/><circle cx="89" cy="107" r="1.7"/><circle cx="45" cy="31" r="1.6"/><circle cx="60" cy="28.4" r="1.6"/><circle cx="75" cy="31" r="1.6"/></g>'})};
+
+/* the World 3 guest: Sajawal the potter. Long clay-brown kameez, a cream cloth wound round his head, a splashed apron */
+ART.cast.sajawal={fn:ART.person({skin:'#8d5a3a',hair:'short',hairCol:'#2a1c14',beard:true,top:'#d4a373',topDark:'#b07f50',bottom:'#7f5539',shoes:'#5a3a1a',
+  extra:'<path d="M28 154 L92 154 L95 175 Q60 183 25 175Z" fill="#d4a373"/><path d="M26 171 Q60 179 94 171" fill="none" stroke="#b07f50" stroke-width="2.2"/>'
+    +bigApron('#8a5a3a','#5f3a22','#a36c47')+'<g fill="#e0a878"><ellipse cx="42" cy="136" rx="4" ry="2.8"/><circle cx="80" cy="129" r="2.4"/><circle cx="38" cy="150" r="2"/><ellipse cx="83" cy="151" rx="4.2" ry="3"/><circle cx="55" cy="122" r="1.9"/></g>'+cuffs('#efd2ae','#b07f50')
+    +'<path d="M32 40 Q29 9 60 7 Q91 9 88 40 Q74 27 60 29 Q46 27 32 40Z" fill="#f4efe6" stroke="#b9ae9a" stroke-width="1.6" stroke-linejoin="round"/><path d="M34 32 Q48 14 80 12 M38 25 Q56 24 86 28 M46 12 Q66 16 86 34" fill="none" stroke="#cfc6b6" stroke-width="1.6"/><path d="M86 34 Q95 42 91 56 L84 52 Q87 43 82 36Z" fill="#f4efe6" stroke="#b9ae9a" stroke-width="1.4" stroke-linejoin="round"/>'})};
 
 /* ==================== Boondi the goat kid (100 x 100, small, she): faces happy cheer wow think smug worry ==================== */
 function boondi(f){
@@ -198,6 +214,8 @@ function env(o){
   if(w==='w1'){e.sky1='#5b9fe3';e.sky2='#dcebf7';e.wall='#dccdb9';e.wall2='#c9b8a2';e.brick='#b78a72';e.brickL='#96684f';e.pave='#cbc5ba';e.paveL='#aaa397';e.room='#f6d79a';e.room2='#fff0c4';e.cold=1;}
   /* w2: bright spring. Clear light, warm stone, a sunny kitchen */
   if(w==='w2'){e.sky1='#58b7ee';e.sky2='#fdf4cf';e.wall='#f3dcae';e.wall2='#e3c58f';e.brick='#d3926a';e.brickL='#b0704a';e.pave='#e6d2a8';e.paveL='#c9b184';e.room='#fbe9bf';e.room2='#fff8dc';e.spring=1;}
+  /* w3: hot dusty noon. Brick and clay colours, pale hot sky */
+  if(w==='w3'){e.sky1='#6fbfe8';e.sky2='#fbe2b4';e.wall='#ecc79a';e.wall2='#d9ab78';e.brick='#c9764a';e.brickL='#9c5232';e.pave='#e3b98a';e.paveL='#c2925f';e.room='#f9dfae';e.room2='#fff3d2';e.hot=1;}
   if(s==='dusk'){e.sky1='#3b3f7a';e.sky2='#ffc27a';e.tint=['#4a2a5a',.2];e.lit=1;}
   else if(s==='night'){e.sky1='#070b24';e.sky2='#3b3f7a';e.tint=['#0b1030',.42];e.lit=1;}
   return e;
@@ -286,6 +304,7 @@ ART.scenes.sherbetHouse=function(o){
   cols=[['#f28fb1',357],['#9ad06a',462]];
   for(i=0;i<2;i++){x=cols[i][1];h+='<rect x="'+(x-16)+'" y="180" width="32" height="45" rx="7" fill="#eef8fd" stroke="#8fb8d0" stroke-width="2"/><rect x="'+(x-13.6)+'" y="192" width="27.2" height="31" rx="5" fill="'+cols[i][0]+'" opacity=".9"/><rect x="'+(x-13)+'" y="174" width="26" height="7" rx="3" fill="#aab4bd" stroke="#6b7480" stroke-width="1.4"/><circle cx="'+x+'" cy="172" r="3" fill="#6b7480"/><path d="M'+(x-10)+' 188 v26" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>';}
   if(e.w==='w2')h+='<g transform="translate(327 164) scale(.62)"><rect x="6" y="0" width="84" height="98" rx="10" fill="'+e.room2+'"/>'+ART.props.sherbetJug+'</g>';   /* World 2: the cloudy sherbet itself */
+  if(e.w==='w3')h+='<g stroke="#c9962a" stroke-width="1.6"><path d="M306 212 h44 l-6 12 h-32Z" fill="#c9704a" stroke="#9c4f30"/><ellipse cx="318" cy="207" rx="9" ry="6.6" fill="#ffe066"/><ellipse cx="336" cy="207" rx="9" ry="6.6" fill="#ffe066"/><ellipse cx="327" cy="200" rx="9" ry="6.6" fill="#fff08a"/></g>';   /* World 3: lemons for the fizz */
   h+='<g fill="#eef8fd" stroke="#8fb8d0" stroke-width="1.5"><path d="M566 208 h18 l-2 17 h-14Z"/><path d="M567 200 h16 l-1 9 h-14Z"/><path d="M590 208 h18 l-2 17 h-14Z"/></g>'
     +'<rect x="302" y="224" width="408" height="10" rx="3" fill="#8a5530"/><rect x="302" y="224" width="408" height="3" rx="1.5" fill="#b97c43"/>'
     +'<rect x="308" y="234" width="400" height="36" fill="#f6ead2"/><rect x="308" y="262" width="400" height="8" fill="#c9a77a"/><path d="M308 238 H708" stroke="#e4d3b0" stroke-width="2"/>';
@@ -481,6 +500,75 @@ ART.scenes.saltYard=function(o){
 };
 ART.scenes.saltYard.label='Bibi Rozina\u2019s salt yard';
 
+/* ==================== World 3: the pottery yard. A kiln with its door shut, racks of pots, a wheel ==================== */
+function clayJar(x,base,s,col,dark){
+  return '<path d="M'+r1(x-6*s)+' '+r1(base-26*s)+' Q'+r1(x-17*s)+' '+r1(base-14*s)+' '+r1(x-8*s)+' '+base+' H'+r1(x+8*s)+' Q'+r1(x+17*s)+' '+r1(base-14*s)+' '+r1(x+6*s)+' '+r1(base-26*s)+'Z" fill="'+col+'" stroke="'+dark+'" stroke-width="1.6" stroke-linejoin="round"/>'
+    +'<rect x="'+r1(x-8*s)+'" y="'+r1(base-30*s)+'" width="'+r1(16*s)+'" height="'+r1(5*s)+'" rx="2" fill="'+col+'" stroke="'+dark+'" stroke-width="1.4"/><path d="M'+r1(x-11*s)+' '+r1(base-14*s)+' Q'+x+' '+r1(base-10*s)+' '+r1(x+11*s)+' '+r1(base-14*s)+'" fill="none" stroke="'+dark+'" stroke-width="1.2"/>';
+}
+function noonSky(id,o,e,sx){
+  var h='<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+e.sky1+'"/><stop offset="1" stop-color="'+e.sky2+'"/></linearGradient></defs><rect width="800" height="340" fill="url(#'+id+')"/>';
+  if(o.sky==='night')h+='<g fill="#fff8d6"><circle cx="90" cy="24" r="1.8"/><circle cx="230" cy="40" r="1.5"/><circle cx="330" cy="18" r="1.8"/><circle cx="470" cy="34" r="1.6"/><circle cx="620" cy="20" r="1.8"/><circle cx="720" cy="42" r="1.5"/></g><path d="M'+(sx-8)+' 18 A18 18 0 1 0 '+(sx+14)+' 44 A15 15 0 1 1 '+(sx-8)+' 18Z" fill="#fff3c4"/>';
+  else if(o.sky!=='dusk')h+='<circle cx="'+sx+'" cy="34" r="44" fill="#fff6c8" opacity=".6"/><circle cx="'+sx+'" cy="34" r="22" fill="#ffe27a"/>';
+  return h;
+}
+ART.scenes.potteryYard=function(o){
+  var e=env(o),h=noonSky('pySky',o,e,470),i,x;
+  h+='<path d="M0 116 Q110 92 220 112 Q340 88 460 110 Q600 90 800 112 V170 H0Z" fill="#d9a877" opacity=".75"/>'+bricks(0,128,800,134,e.brick,e.brickL)+'<rect y="120" width="800" height="11" rx="2" fill="'+e.wall2+'"/>';
+  /* the kiln, in the middle so that a phone shows it: a brick dome, a chimney, an iron door that stays shut, a warm glow behind the bricks */
+  h+='<g transform="translate(214 0)"><rect x="92" y="30" width="34" height="66" fill="'+e.brickL+'"/><rect x="86" y="24" width="46" height="10" rx="2" fill="#8a4a2e"/>'
+    +'<path d="M16 268 V150 Q16 74 110 74 Q204 74 204 150 V268Z" fill="#b8663f" stroke="#7f4228" stroke-width="3"/><g fill="none" stroke="#7f4228" stroke-width="1.6" opacity=".6"><path d="M20 132 H200 M16 156 H204 M16 180 H204 M16 204 H204 M16 228 H204 M16 252 H204 M36 108 H184 M58 90 H162"/><path d="M60 108 v24 M110 90 v18 M160 108 v24 M40 132 v24 M180 132 v24 M34 180 v24 M186 180 v24 M40 228 v24 M180 228 v24"/></g>'
+    +'<path d="M66 262 V186 Q66 150 110 150 Q154 150 154 186 V262Z" fill="#ffb64d" opacity=".55"/><path d="M74 262 V190 Q74 160 110 160 Q146 160 146 190 V262Z" fill="#4d545e" stroke="#2f343b" stroke-width="3"/><path d="M80 196 H140 M80 232 H140" stroke="#6b7480" stroke-width="5"/><circle cx="136" cy="214" r="5" fill="#c98a22" stroke="#7f5a14" stroke-width="1.6"/></g>';
+  /* two racks of pots: brown ones waiting to be fired, orange ones that have been */
+  h+='<g fill="#7a4a28"><rect x="8" y="92" width="7" height="172"/><rect x="206" y="92" width="7" height="172"/><rect x="428" y="92" width="6" height="172"/><rect x="522" y="92" width="6" height="172"/></g>';
+  for(i=0;i<3;i++)h+='<rect x="2" y="'+(136+i*44)+'" width="216" height="7" rx="2" fill="#a8683a" stroke="#7a4a28" stroke-width="1"/><rect x="424" y="'+(136+i*44)+'" width="108" height="7" rx="2" fill="#a8683a" stroke="#7a4a28" stroke-width="1"/>';
+  for(i=0;i<8;i++){x=[32,72,112,152,190,446,478,508][i];h+=clayJar(x,136,i%2?.9:1.05,i%3?'#a98a72':'#dd7f4a',i%3?'#7d6350':'#a8532a')+clayJar(x,180,i%2?1.05:.9,i%4?'#dd7f4a':'#a98a72',i%4?'#a8532a':'#7d6350')+clayJar(x,224,i%3?.95:1.05,i%2?'#dd7f4a':'#e08f5c','#a8532a');}
+  /* the shed at the right: a plain plaster wall (Chipku sits here), a painted sign, the wheel */
+  h+='<rect x="534" y="84" width="266" height="180" fill="'+e.wall+'"/><rect x="522" y="72" width="290" height="15" rx="4" fill="#8a5530"/><path d="M522 88 H800" stroke="#000" stroke-width="5" opacity=".12"/>'
+    +'<rect x="610" y="100" width="168" height="32" rx="4" fill="#fff6dc" stroke="#8a5530" stroke-width="2.4"/><text x="694" y="122" font-size="16" font-weight="700" text-anchor="middle" fill="#a8532a" font-family="'+FONT+'">POTTERY YARD</text>'
+    +'<path d="M618 150 H770" stroke="#7a4a28" stroke-width="5" stroke-linecap="round"/><path d="M634 150 v20 M664 150 v16 M694 150 v22 M724 150 v16 M752 150 v20" stroke="#7a4a28" stroke-width="2.4"/><g fill="none" stroke="#6b7480" stroke-width="2.6"><path d="M628 170 h12 l-3 14 h-6z M658 166 q6 10 12 0 M690 172 h8 v14 h-8z M718 166 q6 12 12 0 M746 170 h12 l-6 14z"/></g>';
+  h+='<rect y="260" width="800" height="80" fill="'+e.pave+'"/><g fill="'+e.paveL+'" opacity=".6"><ellipse cx="120" cy="286" rx="110" ry="5"/><ellipse cx="410" cy="300" rx="130" ry="5"/><ellipse cx="680" cy="316" rx="110" ry="5"/></g>'
+    +'<path d="M648 262 H732 M690 262 V304" stroke="#7a4a28" stroke-width="7" stroke-linecap="round"/><ellipse cx="690" cy="308" rx="48" ry="10" fill="#a8683a" stroke="#7a4a28" stroke-width="2.6"/><ellipse cx="690" cy="258" rx="40" ry="8" fill="#c98a4f" stroke="#7a4a28" stroke-width="2.6"/><path d="M668 254 Q656 232 674 222 H706 Q724 232 712 254Z" fill="#a98a72" stroke="#7d6350" stroke-width="2.4"/><ellipse cx="690" cy="222" rx="16" ry="4" fill="#7d6350"/>'
+    +'<path d="M20 286 H84 L78 322 H26Z" fill="#8e9aa6" stroke="#5f6a75" stroke-width="2.6"/><ellipse cx="52" cy="286" rx="32" ry="7" fill="#8a6a54" stroke="#5f6a75" stroke-width="2.6"/>';
+  return h+tinted(e)+(o.inner||'');
+};
+ART.scenes.potteryYard.label='Sajawal\u2019s pottery yard';
+
+/* ==================== World 3: the big iron gate of the yard, seen from the lane. ironGate = orange patches and a dripping spout; newGate = painted blue, spout mended.
+   The people stand in front of it, so the patches that matter are above their heads and by the right-hand hinge ==================== */
+function gateScene(o,painted){
+  var e=env(o),h=noonSky(painted?'ngSky':'igSky',o,e,300),i,x,bar=painted?'#2f7fb8':'#454b55',barD=painted?'#1f5a86':'#2b2f36';
+  function patch(px,py,s){return '<g transform="translate('+px+' '+py+') scale('+s+')"><path d="M-15 -6 L-9 -13 L1 -10 L8 -14 L15 -7 L13 1 L17 8 L10 12 L9 22 L6 13 L-1 11 L-3 19 L-6 10 L-14 9 L-11 1Z" fill="#d2691e" stroke="#9a4312" stroke-width="1.5" stroke-linejoin="round"/><path d="M-9 -6 L-3 -9 L2 -5 L-4 -1Z M4 -8 L11 -6 L8 0 L3 -2Z M-7 3 L0 2 L3 7 L-5 7Z" fill="#ee9a4e"/><g fill="#7f3410"><circle cx="-10" cy="5" r="1.3"/><circle cx="9" cy="5" r="1.5"/><circle cx="0" cy="-7" r="1.1"/><circle cx="5" cy="10" r="1.1"/><circle cx="-1" cy="0" r="1"/></g></g>';}
+  /* through the bars: the yard with its racks and the kiln */
+  h+='<rect x="232" y="118" width="316" height="146" fill="#d79a68"/><path d="M250 262 V170 Q250 128 292 128 Q334 128 334 170 V262Z" fill="#b8663f" stroke="#7f4228" stroke-width="2"/><rect x="352" y="196" width="170" height="6" fill="#8a5530"/>';
+  for(i=0;i<4;i++)h+=clayJar(374+i*42,196,1.1,i%2?'#dd7f4a':'#e08f5c','#a8532a');
+  /* walls, pillars */
+  h+=bricks(0,112,216,152,e.brick,e.brickL)+bricks(584,112,216,152,e.brick,e.brickL)+'<rect y="104" width="216" height="11" rx="2" fill="'+e.wall2+'"/><rect x="584" y="104" width="216" height="11" rx="2" fill="'+e.wall2+'"/>'
+    +'<rect x="200" y="60" width="38" height="206" fill="'+e.wall+'" stroke="'+e.brickL+'" stroke-width="2"/><rect x="194" y="50" width="50" height="13" rx="3" fill="'+e.wall2+'" stroke="'+e.brickL+'" stroke-width="2"/><rect x="540" y="60" width="44" height="206" fill="'+e.wall+'" stroke="'+e.brickL+'" stroke-width="2"/><rect x="534" y="50" width="56" height="13" rx="3" fill="'+e.wall2+'" stroke="'+e.brickL+'" stroke-width="2"/>';
+  /* the gate: a frame, bars with round tops, two cross rails, a lock */
+  h+='<g stroke="'+barD+'" stroke-width="9" fill="none"><path d="M243 264 V104 Q390 36 535 104 V264"/></g><g stroke="'+bar+'" stroke-width="5.4" fill="none"><path d="M243 264 V104 Q390 36 535 104 V264"/></g><g stroke="'+bar+'" stroke-width="5" stroke-linecap="round">';
+  for(i=0;i<9;i++){x=272+i*29;h+='<path d="M'+x+' 262 V'+r1(88-Math.sin((x-243)/292*Math.PI)*24)+'"/>';}
+  h+='</g><path d="M243 120 H535 M243 232 H535" stroke="'+barD+'" stroke-width="7"/><path d="M243 120 H535 M243 232 H535" stroke="'+bar+'" stroke-width="3.6"/>';
+  for(i=0;i<8;i++){x=286+i*29;h+='<circle cx="'+x+'" cy="104" r="8" fill="none" stroke="'+bar+'" stroke-width="3"/>';}
+  h+='<rect x="532" y="112" width="16" height="12" rx="3" fill="'+barD+'"/><rect x="532" y="226" width="16" height="12" rx="3" fill="'+barD+'"/><rect x="378" y="160" width="22" height="28" rx="4" fill="#c98a22" stroke="#7f5a14" stroke-width="2"/>';
+  if(!painted){
+    h+=patch(526,116,1.25)+patch(500,98,.9)+patch(505,124,.8)+patch(472,120,.7)+patch(446,84,.6)+patch(532,152,.9)+patch(272,122,.62)+patch(533,196,.7)+patch(330,120,.5);
+    /* a clay rain spout that drips on the hinge */
+    h+='<path d="M548 66 H526 V76" fill="none" stroke="#a8532a" stroke-width="9" stroke-linejoin="round"/><path d="M548 66 H526 V76" fill="none" stroke="#dd7f4a" stroke-width="5.4" stroke-linejoin="round"/><g fill="#5fa9dc" stroke="#2f7fb8" stroke-width="1"><path d="M526 82 q4 7 0 10 q-4 -3 0 -10z"/><path d="M526 97 q3.4 6 0 9 q-3.4 -3 0 -9z"/></g>';
+  }else h+='<path d="M548 66 H596 V246" fill="none" stroke="#a8532a" stroke-width="9" stroke-linejoin="round"/><path d="M548 66 H596 V246" fill="none" stroke="#dd7f4a" stroke-width="5.4" stroke-linejoin="round"/>';
+  /* right: a sign and the barrow that bumps the gate; left: a leafy tree in a big pot */
+  h+='<rect x="630" y="126" width="146" height="46" rx="5" fill="#fff6dc" stroke="#8a5530" stroke-width="2.6"/><text x="703" y="146" font-size="15" font-weight="700" text-anchor="middle" fill="#a8532a" font-family="'+FONT+'">SAJAWAL</text><text x="703" y="164" font-size="14" font-weight="700" text-anchor="middle" fill="#7a4a28" font-family="'+FONT+'">clay pots</text>'
+    +'<rect y="262" width="800" height="78" fill="'+e.pave+'"/><g fill="'+e.paveL+'" opacity=".6"><ellipse cx="160" cy="292" rx="120" ry="5"/><ellipse cx="420" cy="318" rx="140" ry="5"/></g>'
+    +'<path d="M118 222 V150" stroke="#7a4a28" stroke-width="9" stroke-linecap="round"/><g fill="#5fa84f"><circle cx="92" cy="132" r="26"/><circle cx="142" cy="130" r="27"/><circle cx="118" cy="104" r="30"/><circle cx="118" cy="144" r="24"/></g><g fill="#8cc97a"><circle cx="106" cy="98" r="9"/><circle cx="142" cy="120" r="8"/><circle cx="86" cy="126" r="7"/></g><path d="M88 222 H148 L140 272 H96Z" fill="#dd7f4a" stroke="#a8532a" stroke-width="2.6"/><rect x="82" y="214" width="72" height="12" rx="3" fill="#e08f5c" stroke="#a8532a" stroke-width="2.4"/>'
+    +'<path d="M622 238 H724 L706 278 H646Z" fill="#8a5530" stroke="#5f3a22" stroke-width="3" stroke-linejoin="round"/><path d="M716 244 L788 232 M640 278 L632 300 M700 276 L712 300" stroke="#5f3a22" stroke-width="6" stroke-linecap="round"/>'+wheel(626,294,19)
+    +clayJar(652,240,.9,'#dd7f4a','#a8532a')+clayJar(682,240,1.05,'#e08f5c','#a8532a')
+    +(painted?'':'<ellipse cx="548" cy="282" rx="40" ry="7" fill="#9fd0e8" stroke="#6ba9c8" stroke-width="1.6"/><path d="M526 281 h20" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>');
+  return h+tinted(e)+(o.inner||'');
+}
+ART.scenes.ironGate=function(o){return gateScene(o,false);};
+ART.scenes.ironGate.label='The iron gate of the pottery yard, with orange patches';
+ART.scenes.newGate=function(o){return gateScene(o,true);};
+ART.scenes.newGate.label='The gate of the pottery yard, freshly painted blue';
+
 /* ==================== props (100 x 100) ==================== */
 /* --- the World 1 crate: a little clear bird on the copper tray. (It must not look like ice: nobody knows that until chapter 5.) --- */
 ART.props.iceBird='<ellipse cx="50" cy="87" rx="42" ry="9" fill="#a8551f"/><ellipse cx="50" cy="84" rx="42" ry="9" fill="#d98a4a" stroke="#a8551f" stroke-width="2.5"/><ellipse cx="50" cy="84.4" rx="33" ry="6" fill="#e6a468"/>'
@@ -504,7 +592,10 @@ ART.props.sherbetJug='<path d="M72 34 Q96 34 94 54 Q92 72 72 72" fill="none" str
   +'<g fill="#fff" opacity=".5"><ellipse cx="42" cy="50" rx="11" ry="5"/><ellipse cx="59" cy="60" rx="11" ry="5"/><ellipse cx="42" cy="70" rx="12" ry="5"/><ellipse cx="60" cy="45" rx="7" ry="3.4"/></g>'
   +'<path d="M28 84 Q38 79 50 83 Q62 79 72.6 84 V86 Q73 92 66 92 H34 Q27 92 27 86Z" fill="#b98a5a"/><g fill="#7a5230"><circle cx="35" cy="87" r="1.8"/><circle cx="43" cy="85.6" r="1.6"/><circle cx="50" cy="88.4" r="1.8"/><circle cx="58" cy="85.6" r="1.6"/><circle cx="66" cy="87.6" r="1.8"/><circle cx="46" cy="76" r="1.3"/><circle cx="61" cy="73" r="1.3"/></g>'
   +'<path d="M34 40 L32.4 74" stroke="#fff" stroke-width="3.6" stroke-linecap="round" opacity=".8"/>';
-ART.props.rustyGate=SHUT;       /* w3 Changes */
+/* --- the World 3 crate: Sajawal's iron gate with its orange patches --- */
+ART.props.rustyGate='<rect x="6" y="22" width="14" height="72" fill="#d99a6a" stroke="#9c5232" stroke-width="3"/><rect x="80" y="22" width="14" height="72" fill="#d99a6a" stroke="#9c5232" stroke-width="3"/><rect x="3" y="15" width="20" height="9" rx="3" fill="#c9764a" stroke="#9c5232" stroke-width="3"/><rect x="77" y="15" width="20" height="9" rx="3" fill="#c9764a" stroke="#9c5232" stroke-width="3"/>'
+  +'<g fill="none" stroke="#454b55" stroke-width="5" stroke-linecap="round"><path d="M22 92 V36 Q50 12 78 36 V92"/><path d="M34 92 V32 M45 92 V26 M56 92 V26 M67 92 V32"/><path d="M22 46 H78 M22 80 H78"/></g>'
+  +'<g stroke="#9a4312" stroke-width="2" stroke-linejoin="round" fill="#d2691e"><path d="M62 38 L69 31 L77 34 L83 42 L79 49 L82 56 L76 55 L74 64 L71 55 L63 52Z"/><path d="M27 76 L34 71 L43 74 L46 82 L41 88 L31 87Z"/><path d="M50 57 L56 53 L62 58 L60 65 L58 71 L55 65 L50 63Z"/></g><path d="M67 39 L73 37 L75 43 L69 45Z M32 77 L38 76 L38 82 L33 82Z M54 58 L58 58 L57 62Z" fill="#ee9a4e"/><g fill="#7f3410"><circle cx="77" cy="48" r="1.6"/><circle cx="67" cy="49" r="1.4"/><circle cx="41" cy="83" r="1.4"/></g>';
 ART.props.spottedScarf=SHUT;    /* w4 Sour and Soapy */
 ART.props.elementTile=SHUT;     /* w5 The Element Map */
 ART.props.fairWheel=SHUT;       /* w6 The Spring Fair */
@@ -586,6 +677,24 @@ ART.props.inkStrip='<path d="M20 60 H80 L75 91 Q74.4 95 70 95 H30 Q25.6 95 25 91
   +'<rect x="36" y="8" width="28" height="74" rx="2" fill="#fffdf6" stroke="#b89868" stroke-width="2.6"/><path d="M12 8 H88" stroke="#7a4a28" stroke-width="6.4" stroke-linecap="round"/><path d="M12 8 H88" stroke="#d9b06a" stroke-width="2.8" stroke-linecap="round"/>'
   +'<ellipse cx="50" cy="24" rx="10" ry="6.4" fill="#3f74d9"/><path d="M42.4 24 h15.2 M44 20.6 h12 M44 27.4 h12" stroke="#fff" stroke-width="1.4"/><ellipse cx="50" cy="40" rx="10" ry="6" fill="#e8618c"/><g fill="#fff"><circle cx="45" cy="40" r="1.4"/><circle cx="50" cy="38" r="1.4"/><circle cx="55" cy="40" r="1.4"/><circle cx="50" cy="42.6" r="1.4"/></g>'
   +'<ellipse cx="50" cy="54" rx="10" ry="5.6" fill="#f2c230"/><path d="M42.4 54 l3 -2.4 l3 4 l3 -4 l3 4 l3 -2" fill="none" stroke="#8a6410" stroke-width="1.5" stroke-linejoin="round"/><path d="M38 66 H62" stroke="#6b7480" stroke-width="1.8" stroke-dasharray="3 1.6"/><circle cx="50" cy="66" r="3.4" fill="#23262e"/>';
+
+/* --- World 3: what Sajawal holds, then one keepsake per chapter, then story things --- */
+ART.props.clayPot='<path d="M38 30 Q10 48 28 88 Q30 94 38 94 H62 Q70 94 72 88 Q90 48 62 30Z" fill="#dd7f4a" stroke="#a8532a" stroke-width="3.5" stroke-linejoin="round"/><rect x="32" y="18" width="36" height="13" rx="5" fill="#e89a68" stroke="#a8532a" stroke-width="3.2"/><path d="M23 56 Q50 66 77 56 M24 66 Q50 76 76 66" fill="none" stroke="#a8532a" stroke-width="2.6"/><path d="M34 42 Q26 52 28 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>';
+ART.props.undoCard='<rect x="12" y="10" width="76" height="82" rx="9" fill="#fff6dc" stroke="#8a5530" stroke-width="3.5"/><path d="M12 51 H88" stroke="#c9b98a" stroke-width="2.6" stroke-dasharray="5 4"/>'
+  +'<path d="M66 38 Q68 20 48 20 Q34 20 32 32" fill="none" stroke="#2a9d8f" stroke-width="6" stroke-linecap="round"/><path d="M23 27 L32 40 L42 28Z" fill="#2a9d8f"/><path d="M28 72 H64" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/><path d="M60 62 L74 72 L60 82Z" fill="#c0392b"/><path d="M81 61 V83" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>';
+ART.props.fizzCup='<path d="M22 40 H78 L71 88 Q70 94 64 94 H36 Q30 94 29 88Z" fill="#eef8fd" stroke="#7fb0cc" stroke-width="3.5" stroke-linejoin="round"/><path d="M25 56 H75 L70 88 Q69 91 64 91 H36 Q31 91 30 88Z" fill="#ffe680"/>'
+  +'<path d="M18 42 Q14 28 28 28 Q34 16 46 24 Q56 14 66 25 Q82 22 82 40 Q74 50 64 44 Q50 52 38 45 Q26 52 18 42Z" fill="#fff" stroke="#8fb8d0" stroke-width="3" stroke-linejoin="round"/><g fill="none" stroke="#7fb0cc" stroke-width="2.6"><circle cx="40" cy="66" r="4"/><circle cx="58" cy="74" r="5"/><circle cx="48" cy="82" r="3"/><circle cx="62" cy="60" r="3"/><circle cx="34" cy="10" r="4"/><circle cx="54" cy="6" r="3"/><circle cx="70" cy="12" r="3.4"/></g>';
+ART.props.ovenWindow='<rect x="8" y="10" width="84" height="82" rx="8" fill="#c9764a" stroke="#7f4228" stroke-width="3.5"/><path d="M8 24 H92" stroke="#7f4228" stroke-width="3"/><circle cx="24" cy="17" r="3.4" fill="#ffd166"/><circle cx="38" cy="17" r="3.4" fill="#ffd166"/><path d="M58 17 H84" stroke="#7f4228" stroke-width="4" stroke-linecap="round"/>'
+  +'<rect x="18" y="34" width="64" height="44" rx="6" fill="#ffcf7a" stroke="#5f3a22" stroke-width="3.5"/><ellipse cx="50" cy="60" rx="24" ry="10" fill="#f3dba6" stroke="#b5803c" stroke-width="2.6"/><g fill="#a8683a"><ellipse cx="40" cy="58" rx="4" ry="2"/><ellipse cx="55" cy="63" rx="4.4" ry="2.2"/><ellipse cx="60" cy="56" rx="3" ry="1.6"/><ellipse cx="47" cy="65" rx="2.6" ry="1.4"/></g><path d="M26 40 L38 40" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M34 85 H66" stroke="#5f3a22" stroke-width="5" stroke-linecap="round"/>';
+ART.props.sealedBag='<path d="M22 18 H78 Q92 48 78 74 H22 Q8 48 22 18Z" fill="#e2f3fb" stroke="#6ba9c8" stroke-width="3.5" stroke-linejoin="round"/><rect x="20" y="10" width="60" height="10" rx="4" fill="#5fa9dc" stroke="#2f7fb8" stroke-width="2.6"/><path d="M18 56 Q50 46 82 56 L78 72 H22Z" fill="#ffe680"/><g fill="#fff" stroke="#8fb8d0" stroke-width="2"><circle cx="32" cy="50" r="6"/><circle cx="46" cy="46" r="7"/><circle cx="61" cy="47" r="6.4"/><circle cx="71" cy="52" r="4.6"/></g><g fill="none" stroke="#7fb0cc" stroke-width="2.4"><circle cx="40" cy="32" r="3"/><circle cx="58" cy="28" r="3.6"/></g>'
+  +'<path d="M14 78 H86 L80 94 H20Z" fill="#c98a22" stroke="#7f5a14" stroke-width="3" stroke-linejoin="round"/><text x="50" y="91" font-size="13" font-weight="700" text-anchor="middle" fill="#fff" font-family="'+FONT+'">20 g</text>';
+ART.props.candleJar='<rect x="39" y="46" width="22" height="40" rx="3" fill="#fff3d6" stroke="#c9a77a" stroke-width="2.8"/><path d="M50 46 V38" stroke="#5a4030" stroke-width="2.8"/><path d="M50 16 Q61 30 50 40 Q39 30 50 16Z" fill="#ffb64d" stroke="#e07a30" stroke-width="2.4"/><path d="M50 26 Q55 33 50 38 Q45 33 50 26Z" fill="#fff3a0"/>'
+  +'<path d="M20 86 V28 Q20 6 50 6 Q80 6 80 28 V86" fill="#cfe9f6" fill-opacity=".38" stroke="#6ba9c8" stroke-width="3.8" stroke-linejoin="round"/><path d="M29 30 V66" stroke="#fff" stroke-width="4.6" stroke-linecap="round" opacity=".9"/><rect x="8" y="85" width="84" height="9" rx="4" fill="#a8683a" stroke="#7a4a28" stroke-width="2.6"/>';
+ART.props.paintBrush='<path d="M14 90 Q30 98 44 86 Q58 98 72 88 Q84 96 90 86" fill="none" stroke="#2f7fb8" stroke-width="7" stroke-linecap="round"/><g transform="rotate(38 50 46)"><rect x="43" y="-2" width="14" height="44" rx="6" fill="#d9964a" stroke="#8a5530" stroke-width="3"/><circle cx="50" cy="6" r="2.6" fill="#8a5530"/><rect x="36" y="40" width="28" height="14" rx="2.5" fill="#cfd8df" stroke="#6b7480" stroke-width="3"/><path d="M37 54 H63 L61 72 Q50 84 39 72Z" fill="#f2d28a" stroke="#a8763a" stroke-width="2.4" stroke-linejoin="round"/><path d="M38 64 H62 L61 72 Q50 84 39 72Z" fill="#2f7fb8" stroke="#1f5a86" stroke-width="2.4" stroke-linejoin="round"/></g>';
+ART.props.ironBolt='<g transform="rotate(-24 50 50)"><rect x="12" y="34" width="20" height="32" rx="4" fill="#6b7480" stroke="#2f343b" stroke-width="3.4"/><rect x="31" y="41" width="58" height="18" rx="4" fill="#8e9aa6" stroke="#2f343b" stroke-width="3.4"/><path d="M52 42 v16 M61 42 v16 M70 42 v16 M79 42 v16" stroke="#2f343b" stroke-width="2.4"/><g fill="#e07a30" stroke="#a34a14" stroke-width="1.8"><path d="M14 36 q8 -4 13 2 q2 8 -5 9 q-9 0 -8 -11z"/><path d="M42 48 q8 -6 14 0 q4 8 -4 10 q-10 1 -10 -10z"/><path d="M72 42 q8 -2 13 3 q0 8 -7 7 q-7 -1 -6 -10z"/></g></g>';
+ART.props.lantern='<path d="M34 18 Q50 -4 66 18" fill="none" stroke="#5a626d" stroke-width="4"/><path d="M30 28 L38 16 H62 L70 28Z" fill="#c98a22" stroke="#7f5a14" stroke-width="3" stroke-linejoin="round"/><rect x="28" y="28" width="44" height="50" rx="4" fill="#fff3c4" stroke="#7f5a14" stroke-width="3.4"/><path d="M42 28 V78 M58 28 V78" stroke="#7f5a14" stroke-width="2"/><rect x="45" y="58" width="10" height="18" fill="#fffdf6" stroke="#c9a77a" stroke-width="1.6"/><path d="M50 38 Q57 48 50 57 Q43 48 50 38Z" fill="#ffb64d" stroke="#e07a30" stroke-width="2"/><rect x="24" y="78" width="52" height="12" rx="4" fill="#c98a22" stroke="#7f5a14" stroke-width="3"/>';
+ART.props.roti='<ellipse cx="50" cy="56" rx="44" ry="30" fill="#d9ab66"/><ellipse cx="50" cy="52" rx="44" ry="30" fill="#f3dba6" stroke="#b5803c" stroke-width="3.4"/><g fill="#a8683a"><ellipse cx="32" cy="44" rx="7" ry="4"/><ellipse cx="58" cy="38" rx="6" ry="3.4"/><ellipse cx="68" cy="56" rx="7.6" ry="4.2"/><ellipse cx="44" cy="64" rx="6.4" ry="3.6"/><ellipse cx="22" cy="58" rx="4" ry="2.6"/></g>';
+ART.props.lemon='<path d="M10 52 Q14 48 18 46 Q30 22 54 24 Q76 26 82 46 Q88 48 92 52 Q88 58 82 58 Q74 78 50 78 Q26 78 18 58 Q12 56 10 52Z" fill="#ffe066" stroke="#c9962a" stroke-width="3.4" stroke-linejoin="round"/><path d="M30 42 Q38 32 50 32" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" opacity=".8"/><path d="M66 24 Q72 10 88 12 Q86 26 70 28Z" fill="#6fae5c" stroke="#3f7a35" stroke-width="2.6" stroke-linejoin="round"/>';
 
 /* --- World 1 extras (story things; handy as predict icons) --- */
 ART.props.sawdustBox='<path d="M12 46 H88 V84 Q88 91 81 91 H19 Q12 91 12 84Z" fill="#c98a4f" stroke="#8a5530" stroke-width="3.5" stroke-linejoin="round"/><path d="M12 61 H88 M12 76 H88" stroke="#8a5530" stroke-width="2.2"/>'

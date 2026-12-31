@@ -453,6 +453,8 @@ button{font-family:inherit;color:inherit}
 /* sound on/off, top right of every screen */
 .bar{position:relative}
 .snd{position:absolute;right:8px;top:calc(8px + env(safe-area-inset-top));width:46px;height:46px;padding:0;border:3px solid var(--wood2);border-radius:50%;background:var(--paper);font-size:1.25rem;line-height:1;cursor:pointer;box-shadow:0 3px 0 var(--wood2);touch-action:manipulation}
+.hub{position:absolute;left:8px;top:calc(8px + env(safe-area-inset-top));width:46px;height:46px;box-sizing:border-box;display:grid;place-items:center;border:3px solid var(--wood2);border-radius:50%;background:var(--paper);color:inherit;font-size:min(1.25rem,26px);line-height:1;text-decoration:none;box-shadow:0 3px 0 var(--wood2);touch-action:manipulation}
+.hub:active{transform:translateY(3px);box-shadow:none}
 .snd:active{transform:translateY(3px);box-shadow:none}
 /* read-aloud buttons: only there when the device has its own voice (core.js sets canRead) */
 .rd,.rdSw{display:none}
@@ -503,7 +505,8 @@ button,a,.dlg,.bubble,[role=button]{touch-action:manipulation}
 /* the title in the top bar may take two lines (it used to be cut: "The Lighthou...") */
 .bar h1{white-space:normal;line-height:1.15;max-height:2.35em;overflow-wrap:break-word}
 /* an app without the shared Home button does not need the empty room it used to have on the left */
-.noKit .bar>#back{margin-left:-50px;flex:none}
+.noKit .bar>#back{flex:none}
+.noKit .bar>#back:first-child{margin-left:-50px}
 .bar .btn,.bar .pill{white-space:nowrap}
 .snd{font-size:min(1.25rem,26px)}
 /* long names, and many children */

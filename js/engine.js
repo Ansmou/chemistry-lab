@@ -142,6 +142,12 @@ function rightText(q){
 }
 
 /* ---------- sound on/off: one button at the top right of every screen (left out where the shared kit already shows one) ---------- */
+/* the way back to the main page of the site: one house at the top left of every screen (left out where the shared kit already shows one).
+   PACK.homeLink.href is the subject's own page; the main page is the folder above it. Progress is saved at every step, so nothing is asked */
+function hubHTML(){
+  if(window.LM||!PACK.homeLink||!PACK.homeLink.href)return '';
+  return '<a class="hub" href="'+esc(PACK.homeLink.main||String(PACK.homeLink.href).replace(/[^\/]+\/?$/,''))+'" aria-label="Main page, all subjects" title="Main page, all subjects">'+'🏠'+'</a>';
+}
 function sndHTML(){
   if(window.LM&&LM.isMuted)return '';
   var m=PL.muted();return '<button type="button" class="snd" aria-label="'+(m?'Sound is off. Turn it on':'Sound is on. Turn it off')+'">'+(m?'🔇':'🔊')+'</button>';
@@ -339,7 +345,7 @@ function rmLabel(){return '🔊 Read to me: '+(PL.P.readMe===true?'on':'off');}
 function home(){
   stopSim();stopTyper();closeSheet();document.onkeydown=null;
   var P=PL.P,n=PL.collected().length,gadgets=P.gadgets||[];
-  var h='<div class="bar" style="justify-content:center">'+signHTML()+sndHTML()+'</div>'
+  var h='<div class="bar" style="justify-content:center">'+hubHTML()+''+signHTML()+sndHTML()+'</div>'
    +'<div class="stageBox" id="hstage">'+stageSVG('',{})+'</div><div class="bubble" id="bub" style="position:absolute"></div>'
    +'<div class="shelf" id="shelf"></div><div class="shelfBoard"></div>'
    +'<div class="bench">'+keepCard()+(PL.streakNow()>=2?'<div class="streak">🌟 '+PL.streakNow()+' days in a row</div>':'')+'<div class="crates" id="crates"></div>'
@@ -417,7 +423,7 @@ function who(){
       return '<div class="lg" data-p="'+esc(o.p)+'"><span>'+e+(e===1?' story':' stories')+' · '+n+' words</span>'+(ids.length?ids.map(function(id){return '<button class="btn sm" type="button" data-t="'+id+'">Give to '+esc(nameOf(id))+'</button>';}).join(''):'<em class="muted">Add an explorer first, then choose who gets it.</em>')+'<button class="btn sm" type="button" data-t="">Not needed</button></div>';}).join('')
       +'<p class="muted" style="font-size:.85rem;margin:6px 0 0">Nothing is deleted either way.</p></div>';
   }
-  scr().innerHTML='<div class="bar" style="justify-content:center">'+signHTML()+sndHTML()+'</div><div class="panel" style="text-align:center"><h2 style="font-size:1.4rem;margin:18px 0 10px">'+(ids.length?'Who is exploring today?':'Welcome! Who is exploring?')+'</h2><div class="whoRow">'+cards+'</div><div id="addBox"></div>'+oh+'</div>';
+  scr().innerHTML='<div class="bar" style="justify-content:center">'+hubHTML()+''+signHTML()+sndHTML()+'</div><div class="panel" style="text-align:center"><h2 style="font-size:1.4rem;margin:18px 0 10px">'+(ids.length?'Who is exploring today?':'Welcome! Who is exploring?')+'</h2><div class="whoRow">'+cards+'</div><div id="addBox"></div>'+oh+'</div>';
   function showAdd(){
     var first=!ids.length,av=AVATARS[ids.length%AVATARS.length],fam=PL.famNames().map(cleanName).filter(Boolean);
     $('addBox').innerHTML='<div class="card addCard"><p style="margin:0 0 8px;font-weight:700">'+(first?(fam.length?'Tap your name, or type a new one. Then pick a buddy.':'Type a name, and pick a buddy.'):'What should '+esc(NAMES[TEACHER]||'we')+' call you?'+(fam.length?' Tap your name, or type a new one.':''))+'</p>'
@@ -471,7 +477,7 @@ function render(){
 /* this progress was saved by a newer version of the app than the one on screen (an old copy from the cache): never play on, never save over it */
 function newerScreen(){
   clearInterval(homeTimer);stopSim();stopTyper();closeSheet();stageOff();document.onkeydown=null;
-  scr().innerHTML='<div class="bar" style="justify-content:center">'+signHTML()+sndHTML()+'</div><div class="panel" style="text-align:center"><div class="card"><h2>Please ask a grown-up</h2><p>This page is a little out of date. All the progress is safe.</p><p>Grown-ups: this progress was saved by a newer version of the app. Please reload the page to get it.</p><div class="btnRow mid"><button class="btn go" id="nwR" type="button">↻ Reload the page</button><button class="btn" id="nwW" type="button">Choose another explorer</button></div></div></div>';
+  scr().innerHTML='<div class="bar" style="justify-content:center">'+hubHTML()+''+signHTML()+sndHTML()+'</div><div class="panel" style="text-align:center"><div class="card"><h2>Please ask a grown-up</h2><p>This page is a little out of date. All the progress is safe.</p><p>Grown-ups: this progress was saved by a newer version of the app. Please reload the page to get it.</p><div class="btnRow mid"><button class="btn go" id="nwR" type="button">↻ Reload the page</button><button class="btn" id="nwW" type="button">Choose another explorer</button></div></div></div>';
   bind('nwR',function(){location.reload();});bind('nwW',function(){go('who');});
 }
 PL.onTooNew=function(){if(cur.s!=='who'){newerScreen();focusOn(headOf());}};
@@ -507,7 +513,7 @@ document.addEventListener('keydown',function(e){
   if(e.shiftKey?i<=0:i===l.length-1){e.preventDefault();l[e.shiftKey?l.length-1:0].focus();}
 });
 function wordBook(){
-  var ws=PL.collected(),h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Workshop</button><h1>My Word Book</h1>'+sndHTML()+'</div><div class="panel">';
+  var ws=PL.collected(),h='<div class="bar">'+hubHTML()+'<button class="btn sm" id="back" type="button">◀ Workshop</button><h1>My Word Book</h1>'+sndHTML()+'</div><div class="panel">';
   h+=ws.length?'<div class="chips">'+ws.map(function(w){return '<button type="button" class="chip" data-w="'+w.id+'">'+esc(w.w)+'</button>';}).join('')+'</div>':'<div class="card">Nothing here yet. Words jump into this book when you discover them in a story!</div>';
   scr().innerHTML=h+'</div>';bind('back',function(){go('home');});
 }
@@ -517,7 +523,7 @@ function worldMap(p){
   stopSim();stopTyper();document.onkeydown=null;
   var w=NEXT.WORLDS.filter(function(x){return x.id===p.id;})[0],eps=worldEps(p.id);
   if(!w||!eps.length){go('home');return;}
-  var h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Workshop</button><h1>'+esc(w.name)+'</h1>'+sndHTML()+'</div><div class="panel"><div class="series"><small>THE STORY SO FAR</small><b>'+esc(SERIES[p.id]||w.name)+'</b></div><div class="chapters">';
+  var h='<div class="bar">'+hubHTML()+'<button class="btn sm" id="back" type="button">◀ Workshop</button><h1>'+esc(w.name)+'</h1>'+sndHTML()+'</div><div class="panel"><div class="series"><small>THE STORY SO FAR</small><b>'+esc(SERIES[p.id]||w.name)+'</b></div><div class="chapters">';
 
   var sug=OPEN_ALL?nextEpOf(p.id):null;   /* PACK.openAll: the suggested chapter is the first unfinished one */
   eps.forEach(function(e,i){
@@ -843,12 +849,12 @@ function riddles(p){
 
 /* ---------- the episode player ---------- */
 function shell(title,back,E){
-  scr().innerHTML='<div class="ep land" id="ep"><div class="bar"><button class="btn sm" id="back" type="button">◀ Back</button><h1>'+esc(title)+' '+ageTag(E&&E.d,true)+'</h1><span class="pill" id="wc">📚 '+PL.collected().length+'</span>'+sndHTML()+'</div>'
+  scr().innerHTML='<div class="ep land" id="ep"><div class="bar">'+hubHTML()+'<button class="btn sm" id="back" type="button">◀ Back</button><h1>'+esc(title)+' '+ageTag(E&&E.d,true)+'</h1><span class="pill" id="wc">📚 '+PL.collected().length+'</span>'+sndHTML()+'</div>'
    +'<div class="stageBox" id="stg"></div><div class="right">'+(STRIP?'<div class="stops" id="stops" hidden></div>':'')+'<div class="toyWrap" id="toy" role="group" aria-label="The toy" hidden><canvas id="toyCv" aria-label="'+esc(title)+' toy"></canvas><div class="toyDom" id="toyDom" hidden></div><div class="ctrl" id="ctrl"></div></div>'
    +'<div class="dlg" id="dlg" role="group" aria-label="The story"><div class="who" id="who"></div><div class="say" id="say"></div><div class="dlgFoot">'+rdHTML('dlg','Read')+'<div class="more" id="more" hidden>▶</div></div></div><div class="panel" id="panel"></div></div></div>';
   bind('back',back);
   $('dlg').onclick=function(e){if(e.target.closest&&e.target.closest('.wd'))return;advance(E);};   /* a tap on a word opens its card and does not move the story on */
-  document.onkeydown=function(e){if((e.key==='Enter'||e.key===' ')&&$('dlg')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')&&!(e.target&&e.target.closest&&e.target.closest('button,[role=button],.sheetOv'))){e.preventDefault();advance(E);}};
+  document.onkeydown=function(e){if((e.key==='Enter'||e.key===' ')&&$('dlg')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')&&!(e.target&&e.target.closest&&e.target.closest('a,button,[role=button],.sheetOv'))){e.preventDefault();advance(E);}};
 }
 function episode(p){
   var d=NEXT.byId[p.id];if(!d){go('home');return;}
@@ -1292,7 +1298,7 @@ function grownups(p){
   if(p&&p.p&&p.p!==PL.pid)PL.load(p.p);
   if(PL.tooNew){newerScreen();return;}
   var r=B.report(),lines=B.summaryLines(r),nm=r.name||nameOf(PL.pid);
-  var h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Workshop</button><h1>For grown-ups</h1>'+sndHTML()+'</div><div class="panel gu">';
+  var h='<div class="bar">'+hubHTML()+'<button class="btn sm" id="back" type="button">◀ Workshop</button><h1>For grown-ups</h1>'+sndHTML()+'</div><div class="panel gu">';
   h+='<div class="tabs">'+PL.profiles().map(function(x){return '<button type="button" class="tab'+(x===PL.pid?' on':'')+'" data-p="'+x+'">'+esc(nameOf(x))+'</button>';}).join('')+'</div>';
   h+='<div class="card sumc"><h3>'+esc(nm)+' at a glance <button class="btn sm" id="rn" type="button" style="margin-left:8px;padding:2px 12px">✏ Rename</button></h3><div id="rnBox"></div>'+lines.map(function(l){return '<p>'+esc(l)+'</p>';}).join('')+'<button class="btn sm" id="cp" type="button">📋 Copy this summary</button></div>';
   h+=keepCard()+safeHTML();
@@ -1365,7 +1371,7 @@ function later1HTML(nm){
 function later1Screen(){
   stopSim();stopTyper();closeSheet();document.onkeydown=null;
   var l=laterOpen();
-  var h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Workshop</button><h1>My questions for later</h1>'+sndHTML()+'</div><div class="panel">';
+  var h='<div class="bar">'+hubHTML()+'<button class="btn sm" id="back" type="button">◀ Workshop</button><h1>My questions for later</h1>'+sndHTML()+'</div><div class="panel">';
   h+='<div class="card">These are questions you saved to talk about with '+esc(askWho())+'. Try one again any time. When you get it right, it leaves the list.</div>';
   if(!l.length)h+='<div class="card">Nothing saved right now. Well done!</div>';
   l.forEach(function(x,i){var q=qById(x.qid),d=NEXT.byId[x.ep];h+='<div class="card lat1"><small class="muted">'+esc(d?d.title:'')+'</small><p class="qtext">'+PL.fmt(q.q||'')+'</p><button class="btn sm go" type="button" data-i="'+i+'">Try it again</button><div id="lq'+i+'"></div></div>';});
@@ -1379,7 +1385,7 @@ function later1Screen(){
 /* ---------- the child's own list of questions saved for later ---------- */
 function laterScreen(){
   if(LATER1){later1Screen();return;}
-  var L=laterOpen(),h='<div class="bar"><button class="btn sm" id="back" type="button">◀ Back</button><h1>My questions for later</h1>'+sndHTML()+'</div><div class="panel">';
+  var L=laterOpen(),h='<div class="bar">'+hubHTML()+'<button class="btn sm" id="back" type="button">◀ Back</button><h1>My questions for later</h1>'+sndHTML()+'</div><div class="panel">';
   if(!L.length)h+='<div class="card">Nothing saved. When a question puzzles you, tap “Save it for later” and it waits here.</div>';
   else{
     h+='<div class="card"><p>Ask '+esc(askWho())+' about these. You can also try one again now.</p></div>';

@@ -49,7 +49,20 @@ function leadsFrom(e){return NEXT.episodes.filter(function(x){return x.next&&x.n
 /* a chapter opens when the one before it is done (the first chapter of a world opens when the cliffhanger that leads into it is done) */
 /* age feature: with PACK.openWorlds (default on) the first chapter of EVERY world is open, so a hard world is never a wall */
 /* PACK.openAll: every chapter is open from the start (children explore by interest); the map still marks a suggested "start here" chapter */
-function isOpen(e){if(OPEN_ALL)return !!e;var l=worldEps(e.world),i=l.indexOf(e);if(i>0)return done(l[i-1].id);if(PACK.openWorlds!==false)return true;var f=leadsFrom(e);return !f||done(f.id);}
+/* stories for older children (10+ and 12+) can be skipped: a chapter waits only for the nearest 8+ chapter before it, never for an older one.
+   Everything that was open before this rule is still open. */
+function older(e){return ageN(e)>=10;}
+function gateOf(e){var l=worldEps(e.world),i=l.indexOf(e);while(i-->0)if(!older(l[i]))return l[i];return null;}
+function isOpen(e){
+  if(OPEN_ALL)return !!e;
+  var l=worldEps(e.world),i=l.indexOf(e),g=gateOf(e);
+  if(i>0&&done(l[i-1].id))return true;
+  if(g)return done(g.id);
+  if(PACK.openWorlds!==false)return true;
+  var f=leadsFrom(l[0]);return !f||done(f.id);
+}
+/* when the next chapter is for older children: the first 8+ chapter after it, if there is one */
+function skipTo(e){var x=followOn(e),n=0;if(!x||!older(x))return null;while(x&&older(x)&&n++<30)x=followOn(x);return x&&x!==e&&!older(x)&&isOpen(x)?x:null;}
 var AVATARS=(PACK.avatars&&PACK.avatars.length?PACK.avatars:Object.keys(CAST).filter(function(k){return k!=='narrator';}).slice(0,4));
 function nameOf(p){var d=PL.peek(p);return d&&d.name?d.name:'Explorer';}
 /* a profile with no buddy saved: PACK.save.legacyIds names the buddy of a profile from an earlier build; else the next of PACK.avatarDefaults (default: all the buddies) in turn */
@@ -526,14 +539,18 @@ function worldMap(p){
   var h='<div class="bar">'+hubHTML()+'<button class="btn sm" id="back" type="button">◀ Workshop</button><h1>'+esc(w.name)+'</h1>'+sndHTML()+'</div><div class="panel"><div class="series"><small>THE STORY SO FAR</small><b>'+esc(SERIES[p.id]||w.name)+'</b></div><div class="chapters">';
 
   var sug=OPEN_ALL?nextEpOf(p.id):null;   /* PACK.openAll: the suggested chapter is the first unfinished one */
+  /* where the child is now: the first open chapter after the last one they finished, and the first 8+ one if that is a different chapter */
+  var far=-1,fr=-1,fr8=-1;eps.forEach(function(e,i){if(done(e.id))far=i;});
+  eps.forEach(function(e,i){if(i<=far||!isOpen(e))return;if(fr<0)fr=i;if(fr8<0&&!older(e))fr8=i;});
   eps.forEach(function(e,i){
-    var dn=done(e.id),open=dn||isOpen(e),isNext=OPEN_ALL?(!dn&&sug===e):(!dn&&open&&(!i||done(eps[i-1].id)||PACK.openWorlds===false)),prev=i?eps[i-1]:leadsFrom(e);
+    var dn=done(e.id),open=dn||isOpen(e),isNext=OPEN_ALL?(!dn&&sug===e):(i===fr||i===fr8),prev=i?eps[i-1]:leadsFrom(e),
+      gate=gateOf(e)||prev,lead=prev&&(OPEN_ALL||!older(prev)||done(prev.id))?prev:null,mayskip=!OPEN_ALL&&older(e)?'You can skip this one. ':'';
     var pg=open?progOf(e):null,pgs=pg&&pg.on?pg.name:'';   /* they stopped part-way through this one */
     /* a world can hold several serials: a chapter with a `serial` that differs from the one before it starts a new case */
     if(e.serial&&e.serial!==(i&&eps[i-1].serial?eps[i-1].serial:(SERIES[p.id]||w.name)))h+='<div class="series" style="margin:16px 0 8px"><small>A NEW CASE</small><b>'+esc(e.serial)+'</b></div>';
     h+='<button class="chap'+(dn?' done':'')+(isNext?' next':'')+(open?'':' lock')+'" type="button" data-e="'+e.id+'" data-o="'+(open?1:0)+'"><span class="no">'+(i+1)+'</span><span class="ic">'+(dn?ART.gadget(e.gadget.id):(open?ART.prop(w.prop):'<span class="lk">🔒</span>'))+'</span>'
       +'<span class="tx"><b>'+esc(e.title)+' '+ageTag(e)+'</b><small>'+(pgs?'🔖 Carry on from: '+esc(pgs):dn?'✔ Done · '+esc(e.gadget.name):(OPEN_ALL?(isNext?'⭐ Start here · '+(e.opener?esc(e.opener):(prev&&prev.next?esc(prev.next.teaser):'A new adventure')):(e.opener?esc(e.opener):(prev&&prev.next?esc(prev.next.teaser):'Jump in any time')))
-        :(isNext?(e.opener?esc(e.opener):(prev&&prev.next?esc(prev.next.teaser):'A new adventure')):(prev?'Finish “'+esc(prev.title)+'” first':'Finish the chapter before this one first'))))+'</small></span></button>';
+        :(open?mayskip+(e.opener?esc(e.opener):(lead&&lead.next?esc(lead.next.teaser):'A new adventure')):(prev?'Finish “'+esc(gate.title)+'” first':'Finish the chapter before this one first'))))+'</small></span></button>';
   });
   scr().innerHTML=h+'</div></div>';
   bind('back',function(){go('home');});
@@ -1121,13 +1138,13 @@ function cliff(E){
   E.phase='cliff';E.beats=d.next.beats;E.i=0;$('stg').style.display='';SFX.swish();beat(E,true);
 }
 function tbc(E){
-  var d=E.d,nx=followOn(d);
+  var d=E.d,nx=followOn(d),sk=skipTo(d);
   $('more').hidden=true;
   var w=$('who');w.textContent=NAMES.narrator;w.className='who narrator';$('say').className='say narr';
   typeText($('say'),'To be continued…','narrator');
-  $('panel').innerHTML='<div class="card final"><h2>To be continued…</h2><p class="muted" style="font-weight:700">'+esc(d.next.teaser)+'</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px">'
-   +(nx&&nx.id!==d.id?'<button class="btn go big" id="nxt" type="button">Next chapter ➤</button>':'')+'<button class="btn big" id="wk" type="button">Back to the workshop</button></div></div>';
-  bind('nxt',function(){SFX.swish();go('ep',{id:nx.id});});bind('wk',function(){go('home');});
+  $('panel').innerHTML='<div class="card final"><h2>To be continued…</h2><p class="muted" style="font-weight:700">'+esc(d.next.teaser)+'</p>'+(nx&&nx.id!==d.id&&older(nx)?'<p class="muted">The next story is best for age '+ageN(nx)+' and up.'+(sk?' You can play it now, or skip it.':'')+'</p>':'')+'<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px">'
+   +(nx&&nx.id!==d.id?'<button class="btn go big" id="nxt" type="button">Next chapter ➤</button>':'')+(sk?'<button class="btn big" id="skp" type="button">Skip to “'+esc(sk.title)+'”</button>':'')+'<button class="btn big" id="wk" type="button">Back to the workshop</button></div></div>';
+  bind('nxt',function(){SFX.swish();go('ep',{id:nx.id});});if(sk)bind('skp',function(){SFX.swish();go('ep',{id:sk.id});});bind('wk',function(){go('home');});
   focusOn($('panel').querySelector('h2'));
 }
 
@@ -1338,7 +1355,7 @@ function grownups(p){
   var G=PACK.grownups||{};
   h+='<div class="card note"><b>How to read this.</b> Each idea is checked with a few different kinds of questions over several days, so the picture gets clearer with time. “Too early to tell” means fewer than three answers. It is a gentle guide, not a test score.'
    /* PACK.grownups.html (the pack's own HTML, trusted like the rest of the pack) takes the place of the sentences below */
-   +(typeof G.html==='string'?G.html:' Chapters carry an age tag (8+, 10+, 12+); ⭐ Brain-buster questions are optional stretch questions and a miss counts only half.'
+   +(typeof G.html==='string'?G.html:' Chapters carry an age tag (8+, 10+, 12+), and a 10+ or 12+ chapter can always be skipped; ⭐ Brain-buster questions are optional stretch questions and a miss counts only half.'
    +(PACK.helper&&PACK.helper.note?' '+esc(PACK.helper.note):'')+(G.note?'<br><br>'+esc(G.note):'')
    +((G.links||[]).length?'<br><br>'+G.links.map(function(l){return '<a href="'+esc(l.href)+'">'+esc(l.text)+'</a>';}).join(' · '):''))+'</div>';
   scr().innerHTML=h+'</div>';

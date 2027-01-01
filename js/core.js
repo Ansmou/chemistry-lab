@@ -319,14 +319,67 @@ PL.voice=function(lang){
   vs=Array.prototype.filter.call(vs,function(x){return x.localService===true&&langOf(x).split('-')[0]===base;});
   return vs.filter(function(x){return langOf(x)===lang;})[0]||vs[0]||null;
 };
+/* ---------- recorded voices (PACK.voices:true) ----------
+   voice/list.json names the sound files of this lab: voice/<key>.mp3, where the key is made from who speaks and the exact words. So a line that
+   is edited later simply has no file, and the device's own voice reads it: a file can never say something else than the screen.
+   A text is played if the whole line has a file, or every one of its sentences has. The child's name is left out (nobody recorded it).
+   Plain files from this site: nothing about the child is sent anywhere. */
+var REC=null,player=null,recQ=[],pend=[],recDog=0;
+PL.voKey=function(who,s){var a=2166136261,b=5381,x=who+'|'+s,i,c;for(i=0;i<x.length;i++){c=x.charCodeAt(i);a=Math.imul(a^c,16777619)>>>0;b=(Math.imul(b,33)^c)>>>0;}return a.toString(36)+b.toString(36);};
+PL.sentences=function(s){return (String(s).replace(/\s+/g,' ').match(/.+?[.!?]+["'\u201D\u2019)]*(?=\s|$)|.+$/g)||[]).map(function(x){return x.trim();}).filter(function(x){return /[A-Za-z0-9\u00C0-\uFFFF]/.test(x);});};
+/* the files for a text, sentence by sentence. "Hint: ..." and "The right answer is ..." are put together from two files */
+PL.voParts=function(who,s,have){
+  var out=[];PL.sentences(s).forEach(function(x){
+    var k=PL.voKey(who,x),m=have&&!have[k]&&x.match(/^(Hint:|The right answer is) (.+)$/);
+    if(m)out.push(PL.voKey(who,m[1]),PL.voKey(who,m[2]));else out.push(k);
+  });return out;
+};
+function recorded(text,who){
+  if(!REC)return null;
+  who=who||(PACK.roles&&PACK.roles.teacher)||'narrator';
+  function find(s){
+    var k=PL.voKey(who,s);if(REC[k])return [k];
+    var l=PL.voParts(who,s,REC);return l.length&&l.every(function(x){return REC[x];})?l:null;
+  }
+  var s=PL.spoken(text),r=find(s),n=PL.P&&PL.P.name;
+  if(!r&&n&&s.indexOf(n)>=0)r=find(s.split(', '+n).join('').split(n+', ').join(''));
+  return r;
+}
+function recUrl(k){return 'voice/'+k+'.mp3';}
+function recNext(no){
+  if(no!==talkNo)return;clearTimeout(recDog);
+  var it=recQ[0];if(!it){readEnd();return;}
+  if(!it.k.length){recQ.shift();recNext(no);return;}
+  var k=it.k.shift();
+  function fail(){   /* no connection, or no such file: the device's own voice reads the whole text instead */
+    if(no!==talkNo)return;clearTimeout(recDog);player.onended=player.onerror=player.onplaying=null;safe(function(){player.pause();});
+    var rest=recQ;recQ=[];talkNo++;PL.reading=false;
+    var ok=false;rest.forEach(function(x){ok=sayIt(PL.spoken(x.t),{voice:PL.storyVoice(),queue:ok})||ok;});
+    if(!ok)readEnd();
+  }
+  player.onended=function(){recNext(no);};player.onerror=fail;player.onplaying=function(){clearTimeout(recDog);};
+  player.src=recUrl(k);recDog=setTimeout(fail,7000);
+  var p=player.play();if(p&&p.catch)p.catch(function(e){if(no!==talkNo)return;if(e&&e.name==='NotAllowedError'){PL.stopSpeak();return;}if(e&&e.name!=='AbortError')fail();});
+  if(it.k[0]&&window.fetch)fetch(recUrl(it.k[0])).catch(function(){});   /* the next sentence, so that there is no wait */
+}
+function playRec(keys,text,o){
+  if(PL.muted()||document.hidden)return false;
+  var it={k:keys.slice(),t:text};
+  if(o.queue&&PL.reading){if(recQ.length)recQ.push(it);else pend.push(function(){startRec(it);});return true;}
+  PL.stopSpeak();startRec(it);return true;
+}
+function startRec(it){if(!player){player=new Audio();player.preload='auto';}PL.reading=true;recQ=[it];recNext(talkNo);}
+/* "Read" and "Read to me" are there only in a lab with recordings (owner, 2027-01-01: the device voice alone is not good enough) */
+PL.canRead=function(){return !!(PACK.voices&&(REC||PL.storyVoice()));};
+if(PACK.voices&&window.fetch&&window.Audio&&/^http/.test(location.protocol))fetch('voice/list.json').then(function(r){return r.ok?r.json():null;}).then(function(l){if(!l)return;REC={};l.forEach(function(k){REC[k]=1;});markVoice();}).catch(function(){});
 /* the voice for stories and questions: always English (PACK.voiceLang if that is an English one) */
 PL.storyVoice=function(){return PL.voice(/^en([-_]|$)/i.test(PL.LANG)?PL.LANG:'en-GB');};
-function markVoice(){safe(function(){document.documentElement.classList.toggle('canRead',!!PL.storyVoice());document.documentElement.classList.toggle('canSay',!!PL.voice());});}
+function markVoice(){safe(function(){document.documentElement.classList.toggle('canRead',PL.canRead());document.documentElement.classList.toggle('canSay',!!PL.voice());});}
 markVoice();
 if(PL.canSpeak)safe(function(){if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',markVoice);else speechSynthesis.onvoiceschanged=markVoice;});
 /* plain text of authored HTML */
 PL.plain=function(html){
-  return String(html==null?'':html).replace(/<[^>]+>/g,' ').replace(/\{\{([a-z0-9_\-]+)(?:\|([^}]+))?\}\}/gi,function(m,id,x){return x||(PL.words[id]?PL.words[id].w:id);}).replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+  return String(html==null?'':html).replace(/<\/(?:span|b|i|em|button)>(?=[a-z])/gi,'').replace(/<[^>]+>/g,' ').replace(/\{\{([a-z0-9_\-]+)(?:\|([^}]+))?\}\}/gi,function(m,id,x){return x||(PL.words[id]?PL.words[id].w:id);}).replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
 };
 /* the same, ready for a voice: no emoji, and signs said as words */
 PL.spoken=function(html){
@@ -336,11 +389,12 @@ PL.spoken=function(html){
 };
 PL.reading=false;
 var talk=[],talkNo=0;   /* the utterances still to come are kept here, or some browsers forget them half way */
-function readEnd(){PL.reading=false;talk=[];if(PL.onReadEnd)PL.onReadEnd();}
-PL.stopSpeak=function(){var was=PL.reading;talkNo++;if(PL.canSpeak)safe(function(){speechSynthesis.cancel();});if(was)readEnd();};
+function readEnd(){var f=pend.shift();if(f){f();return;}PL.reading=false;talk=[];recQ=[];if(PL.onReadEnd)PL.onReadEnd();}
+PL.stopSpeak=function(){var was=PL.reading;talkNo++;pend=[];recQ=[];clearTimeout(recDog);if(player)safe(function(){player.onended=player.onerror=player.onplaying=null;player.pause();});if(PL.canSpeak)safe(function(){speechSynthesis.cancel();});if(was)readEnd();};
 /* say text sentence by sentence. o = {voice, rate, pitch, queue (true: after what is being said now)} */
 function sayIt(text,o){
   var v=o.voice;if(!v||PL.muted()||document.hidden)return false;
+  if(o.queue&&PL.reading&&recQ.length){pend.push(function(){PL.reading=false;if(!sayIt(text,{voice:o.voice,rate:o.rate,pitch:o.pitch}))readEnd();});return true;}
   if(!(o.queue&&PL.reading))PL.stopSpeak();
   var parts=(String(text).replace(/\s+/g,' ').match(/.+?[.!?]+["'\u201D\u2019)]*(?=\s|$)|.+$/g)||[]).filter(function(s){return /[A-Za-z0-9\u00C0-\uFFFF]/.test(s);});
   if(!parts.length)return false;
@@ -355,10 +409,10 @@ function sayIt(text,o){
   }catch(e){PL.stopSpeak();return false;}
 }
 function offToast(){if(PL.muted()){PL.toast('🔇 Sound is off. Tap the speaker at the top to turn it on.');return true;}return false;}
-PL.speak=function(text){return offToast()?false:sayIt(text,{voice:PL.voice(),rate:.85,pitch:1.05});};
+PL.speak=function(text){var r;if(offToast())return false;if((r=recorded(text)))return playRec(r,text,{});return sayIt(text,{voice:PL.voice(),rate:.85,pitch:1.05});};
 PL.speakLong=function(text){return offToast()?false:sayIt(PL.spoken(text),{voice:PL.storyVoice()});};
 /* a story line or a question; auto = started by the "Read to me" switch, so say nothing about a sound that is off */
-PL.readAloud=function(text,o){o=o||{};if(!o.auto&&offToast())return false;return sayIt(PL.spoken(text),{voice:PL.storyVoice(),queue:o.queue});};
+PL.readAloud=function(text,o){o=o||{};if(!o.auto&&offToast())return false;var r=recorded(text,o.who);if(r)return playRec(r,text,o);return sayIt(PL.spoken(text),{voice:PL.storyVoice(),queue:o.queue});};
 document.addEventListener('visibilitychange',function(){if(document.hidden)PL.stopSpeak();});
 window.addEventListener('pagehide',function(){PL.stopSpeak();});
 

@@ -154,9 +154,9 @@ function sndHTML(){
 }
 /* ---------- "Read to me": 🔊 buttons on bubbles, questions and answers, and a switch (P.readMe, additive) that reads each new one by itself ----------
    core.js finds a voice that lives on the device; without one, CSS keeps every .rd button hidden and nothing is read. */
-var sayNow='';   /* the line now in the speech bubble */
+var sayWho='',sayNow='';   /* the line now in the speech bubble */
 function rdHTML(kind,label){return '<button type="button" class="btn sm rd" data-rd="'+kind+'"><span class="r0">🔊 '+label+'</span><span class="r1">⏹ Stop</span></button>';}
-function autoRead(){return !!(PL.P&&PL.P.readMe===true&&!PL.muted()&&PL.storyVoice());}
+function autoRead(){return !!(PL.P&&PL.P.readMe===true&&!PL.muted()&&PL.canRead());}
 /* the words on a piece of the page, block by block, without the read button itself; escaped, because PL.spoken expects HTML */
 function domText(el){
   if(!el)return '';var c=el.cloneNode(true);
@@ -185,7 +185,7 @@ document.addEventListener('click',function(e){   /* capture: runs before the but
   if(r){
     e.stopPropagation();e.preventDefault();
     var was=r.classList.contains('on');PL.stopSpeak();
-    if(!was&&PL.readAloud(rdText(r)))r.classList.add('on');
+    if(!was&&PL.readAloud(rdText(r),{who:r.getAttribute('data-rd')==='dlg'?sayWho:''}))r.classList.add('on');
     return;
   }
   if(s){e.stopPropagation();PL.setMuted(!PL.muted());s.outerHTML=sndHTML();s=document.querySelector('.snd');if(s)s.focus();SFX.pop();return;}
@@ -198,7 +198,7 @@ document.addEventListener('click',function(e){   /* capture: runs before the but
 function typeText(el,html,who,cb){
   stopTyper();el.innerHTML=html;
   var read=false;
-  if(el.id==='say'){sayNow=html;if(autoRead())read=PL.readAloud(html,{auto:true});}
+  if(el.id==='say'){sayNow=html;sayWho=who||'';if(autoRead())read=PL.readAloud(html,{auto:true,who:who});}
   if(!read)announce(html,who);   /* for a screen reader: the whole line, once, not letter by letter */
   var stg0=$('stg');if(stg0&&ST.on)stg0.classList.add('typing');
   var nodes=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;
@@ -1082,7 +1082,7 @@ function afterReveal(E){
 function whyNext(E){
   var d=E.d,w=d.why[E.whyI];if(!w)return;E.whyI++;
   var chat=$('chat');B.met(wordsIn(w.q+' '+w.a));
-  chat.insertAdjacentHTML('beforeend','<div class="msg q"><b>'+esc(NAMES[ASKER]||'')+'</b>'+PL.fmt(w.q)+'</div>');if(autoRead())PL.readAloud(PL.fmt(w.q),{auto:true});SFX.pop();chat.lastElementChild.scrollIntoView({behavior:SB,block:'nearest'});
+  chat.insertAdjacentHTML('beforeend','<div class="msg q"><b>'+esc(NAMES[ASKER]||'')+'</b>'+PL.fmt(w.q)+'</div>');if(autoRead())PL.readAloud(PL.fmt(w.q),{auto:true,who:ASKER});SFX.pop();chat.lastElementChild.scrollIntoView({behavior:SB,block:'nearest'});
   setTimeout(function(){if(!chat.parentNode||$('chat')!==chat)return;chat.insertAdjacentHTML('beforeend','<div class="msg a"><b>'+esc(NAMES[TEACHER]||'')+'</b>'+PL.fmt(w.a)+rdHTML('msg','Read')+'</div>');if(autoRead())PL.readAloud(PL.fmt(w.a),{auto:true,queue:true});SFX.ok();chat.lastElementChild.scrollIntoView({behavior:SB,block:'nearest'});var b=$('why');if(b){if(E.whyI>=d.why.length){b.disabled=true;b.textContent='That is all the whys!';}else b.textContent='🤔 But WHY again?';}},600);
 }
 function yourTurn(E){
